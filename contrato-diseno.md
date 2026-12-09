@@ -1,20 +1,20 @@
 # Contrato de diseño — Dra. Laura Alejandra Pérez
 
-Dirección: **consultorio boutique, cálido y limpio**. Sale del logo (monograma "LP" dorado con perfil de rostro) y de las portadas rosa empolvado de sus historias. Nada de degradados, brillos dorados falsos, tarjetas con ícono genérico, contadores ni estrellas.
+Dirección: **consultorio boutique, cálido y limpio**. Sale del logo oficial (monograma "LP" dorado con perfil de rostro, sobre blanco cálido, en `_marca/logo-original.jpg`). Colores medidos del logo el 2026-12-08: dorado #BB975B / #BF9B5F, dorado claro #D4B074 / #DEBB81, fondo #F8F7F5. Nada de degradados, brillos dorados falsos, tarjetas con ícono genérico, contadores ni estrellas.
 
 Sin sello de IA: ver skill web-sin-sello-ia. En concreto: sin etiquetas en mayúsculas encima de los títulos, sin palabras en cursiva o de otro color dentro de títulos, sin cajas de cifras, sin vidrio, sin cintas infinitas.
 
 ## Color (tokens en assets/css/styles.css)
 | Token | Valor | Uso |
 |---|---|---|
-| --cream | #FBF7F3 | fondo base |
-| --blush | #F1E2DD | secciones alternas, fondos de fotos |
-| --blush-2 | #E4C9C2 | líneas y bordes cálidos |
-| --gold | #A9824A | detalles: líneas, números, íconos (no texto pequeño) |
-| --gold-ink | #7D5E30 | enlaces y texto en dorado (contraste AA sobre crema) |
-| --cocoa | #3A2A26 | fondo oscuro (banda de agenda, pie) |
-| --ink | #2A201D | texto principal |
-| --muted | #6B5A55 | texto secundario |
+| --cream | #F8F7F5 | fondo base (el mismo del logo) |
+| --blush | #F0EBE3 | secciones alternas, fondos de fotos (arena clara) |
+| --blush-2 | #E2D6C2 | líneas y bordes cálidos |
+| --gold | #BB975B | dorado del logo: líneas, números, íconos (no texto pequeño) |
+| --gold-ink | #7F6233 | enlaces y texto en dorado (contraste AA sobre crema) |
+| --cocoa | #3B3023 | fondo oscuro (banda de agenda, pie, botones) |
+| --ink | #2B241C | texto principal |
+| --muted | #6A5F52 | texto secundario |
 
 ## Tipografía (guardadas en assets/fonts, sin cargar de Google)
 - Títulos: **Bodoni Moda** 400/500. Por qué: el monograma "LP" del logo es una didona de alto contraste; Bodoni Moda es esa misma familia. No es la serif "de siempre" (no está en la lista prohibida) y se eligió por el logo.
@@ -42,6 +42,7 @@ Sin sello de IA: ver skill web-sin-sello-ia. En concreto: sin etiquetas en mayú
 - Pie legal: línea inferior en el pie oscuro con nombre legal, NIT, dirección, teléfono, correo y enlaces "Política de tratamiento de datos" y "Configurar cookies".
 
 ## Estados
+- Marca: monograma recortado del logo (`assets/img/marca-monograma.png`) en la cabecera junto al nombre; logo circular completo en el pie; ícono de pestaña = logo circular.
 - Imágenes: fondo --blush mientras cargan; `loading="lazy"` salvo la del hero.
 - Sin JS: todo el contenido visible (las entradas animadas solo se activan si hay JS).
 - `prefers-reduced-motion`: sin animaciones.

@@ -165,7 +165,7 @@ def business_ld
     "@id" => "#{SITE}/#negocio",
     "name" => NAME, "alternateName" => "Dra. Laura · Armonización facial",
     "description" => "Armonización facial y medicina estética en Bogotá: toxina botulínica, relleno de labios, ácido hialurónico, Radiesse, hilos tensores, faciales y depilación láser.",
-    "url" => "#{SITE}/", "image" => "#{SITE}/assets/img/og-dra-laura.jpg", "logo" => "#{SITE}/assets/img/icono.svg",
+    "url" => "#{SITE}/", "image" => "#{SITE}/assets/img/og-dra-laura.jpg", "logo" => "#{SITE}/assets/img/logo-dra-laura.jpg",
     "areaServed" => { "@type" => "City", "name" => "Bogotá" },
     "address" => { "@type" => "PostalAddress", "addressLocality" => "Bogotá", "addressRegion" => "Bogotá D.C.", "addressCountry" => "CO" },
     "sameAs" => [IG],
@@ -231,7 +231,7 @@ def nav_html(rel, path)
 end
 
 def wordmark(rel, home)
-  %(<a class="brand" href="#{home}" aria-label="#{NAME}, inicio"><img class="brand__mono" src="#{rel}assets/img/icono.svg" alt="" width="40" height="40"><span class="brand__txt"><span class="brand__name">#{NAME}</span><span class="brand__sub">Armonización facial</span></span></a>)
+  %(<a class="brand" href="#{home}" aria-label="#{NAME}, inicio"><img class="brand__mono" src="#{rel}assets/img/marca-monograma.png" alt="" width="46" height="55"><span class="brand__txt"><span class="brand__name">#{NAME}</span><span class="brand__sub">Armonización facial</span></span></a>)
 end
 
 def layout(path, title, desc, body_lambda, opts = {})
@@ -255,7 +255,7 @@ def layout(path, title, desc, body_lambda, opts = {})
     <meta name="author" content="#{NAME}">
     <meta name="geo.region" content="CO-DC">
     <meta name="geo.placename" content="Bogotá">
-    <meta name="theme-color" content="#FBF7F3">
+    <meta name="theme-color" content="#F8F7F5">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="#{NAME}">
@@ -265,7 +265,7 @@ def layout(path, title, desc, body_lambda, opts = {})
     <meta property="og:image" content="#{SITE}/assets/img/#{og}">
     <meta property="og:image:alt" content="#{NAME}, armonización facial en Bogotá">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="#{rel}assets/img/icono.svg" type="image/svg+xml">
+    <link rel="icon" href="#{rel}assets/img/icono-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" href="#{rel}assets/img/icono-180.png">
     <link rel="preload" href="#{rel}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="#{rel}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -288,7 +288,7 @@ def layout(path, title, desc, body_lambda, opts = {})
     <footer class="foot">
       <div class="wrap foot__grid">
         <div class="foot__brand">
-          <img src="#{rel}assets/img/icono-claro.svg" alt="" width="56" height="56" loading="lazy">
+          <img class="foot__logo" src="#{rel}assets/img/logo-dra-laura.jpg" alt="Logo Dra. Laura Alejandra Pérez, armonización facial" width="112" height="112" loading="lazy">
           <p class="foot__name">#{NAME}</p>
           <p>Armonización facial, medicina estética, faciales y depilación láser en #{CITY}.</p>
         </div>
