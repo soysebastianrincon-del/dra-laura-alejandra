@@ -46,7 +46,13 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 60 + "ms"; io.observe(el); });
+    var DELAYS = [0, 70, 130];
+    items.forEach(function (el, i) {
+      var d = DELAYS[i % 3] + "ms";
+      var target = el.classList.contains("result") ? el.querySelector("img") : el;
+      if (target) target.style.transitionDelay = d;
+      io.observe(el);
+    });
   } else {
     items.forEach(function (el) { el.classList.add("is-in"); });
   }

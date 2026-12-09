@@ -20,7 +20,7 @@ Nada de esto se inventó: todo lo marcado como PENDIENTE o PROVISIONAL en la web
 
 ## Fotos
 - Todas salen de su Instagram y vienen en baja resolución (360-640 px). Pedir originales en buena calidad de: resultados, la Dra. en consulta, el consultorio (historia "ESPACIO"), el equipo láser y las esteticistas.
-- Logo en vector (SVG o PDF) o PNG grande. Hoy el monograma "LP" está redibujado con tipografía como reemplazo.
+- Logo: ya llegó el oficial (PNG 1080 px, en `_marca/`). Si existe en vector (SVG/PDF), pedirlo para que el monograma de la cabecera se vea más nítido.
 - Imagen para compartir (Open Graph) 1200×630: hoy usa una foto cuadrada de resultados.
 
 ## Técnico (al publicar)
