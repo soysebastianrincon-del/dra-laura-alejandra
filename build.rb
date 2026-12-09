@@ -9,6 +9,11 @@
 require "json"
 require "fileutils"
 require_relative "contenido"
+require_relative "contenido-extra"
+
+# Suma las preguntas extra de contenido-extra.rb a cada servicio y al inicio
+(SERVICES.values.flatten + [LASER]).each { |s| x = EXTRA[s[:slug]]; s[:faq] = s[:faq] + x[:faq2] if x && x[:faq2] }
+FAQ_HOME.concat(FAQ_HOME_EXTRA)
 
 # ---------------------------------------------------------------- ajustes
 SITE = "https://soysebastianrincon-del.github.io/dra-laura-alejandra" # provisional (GitHub Pages). PENDIENTE: dominio definitivo (ver pendientes.md)
@@ -156,8 +161,9 @@ PAGE_LD = Hash.new { |hh, k| hh[k] = [] }
 
 CRUMB_NAMES = { "armonizacion-facial" => "Armonización facial", "faciales" => "Faciales", "depilacion-laser" => "Depilación láser",
                 "resultados" => "Resultados", "dra-laura" => "La Dra. Laura", "contacto" => "Contacto",
-                "politica-de-datos" => "Política de tratamiento de datos" }
+                "politica-de-datos" => "Política de tratamiento de datos", "guias" => "Guías" }
 SERVICES.each_value { |list| list.each { |s| CRUMB_NAMES[s[:slug]] = s[:name] } }
+GUIDES.each { |g| CRUMB_NAMES[g[:slug]] = g[:title] }
 
 def business_ld
   ld = {
@@ -188,6 +194,15 @@ def service_ld(s, path)
   o = { "@context" => "https://schema.org", "@type" => type, "name" => s[:name], "description" => s[:desc], "url" => "#{SITE}/#{path}",
         "provider" => { "@id" => "#{SITE}/#negocio" }, "areaServed" => { "@type" => "City", "name" => "Bogotá" } }
   o["procedureType"] = "https://schema.org/NoninvasiveProcedure" if type == "MedicalProcedure"
+  x = EXTRA[s[:slug]]
+  if x && type == "MedicalProcedure"
+    o["bodyLocation"] = x[:body]
+    o["howPerformed"] = s[:steps].map { |t, d| "#{t}: #{d}" }.join(" ")
+    o["preparation"] = PREP.join(". ")
+    o["followup"] = s[:after].join(". ")
+  elsif x
+    o["serviceType"] = s[:name]
+  end
   o
 end
 
@@ -304,6 +319,7 @@ def layout(path, title, desc, body_lambda, opts = {})
             #{SERVICES["faciales"].map { |s| %(<li><a href="#{rel}faciales/#{s[:slug]}/">#{h(s[:name])}</a></li>) }.join}
             <li><a href="#{rel}depilacion-laser/">Depilación láser</a></li>
             <li><a href="#{rel}resultados/">Resultados</a></li>
+            <li><a href="#{rel}guias/">Guías</a></li>
             <li><a href="#{rel}dra-laura/">La Dra. Laura</a></li>
           </ul>
         </div>
@@ -338,10 +354,11 @@ end
 PAGES = {}
 
 # ---------------------------------------------------------------- inicio
-PAGE_LD[""] << faq_ld(FAQ_HOME)
+PAGE_LD[""] << { "@context" => "https://schema.org", "@type" => "WebSite", "name" => NAME, "url" => "#{SITE}/",
+                 "inLanguage" => "es-CO", "publisher" => { "@id" => "#{SITE}/#negocio" } } << faq_ld(FAQ_HOME)
 PAGES[""] = {
   title: "Armonización facial en Bogotá | Dra. Laura Alejandra Pérez",
-  desc: "Dra. Laura Alejandra Pérez, máster en armonización orofacial en Bogotá: bótox, relleno de labios, ácido hialurónico, Radiesse, hilos, faciales y depilación láser.",
+  desc: "Dra. Laura Alejandra Pérez, máster en armonización orofacial en Bogotá: bótox, relleno de labios, ácido hialurónico, Radiesse, faciales y depilación láser.",
   body: lambda { |rel| <<~HTML },
     <section class="hero">
       <div class="wrap hero__inner">
@@ -429,6 +446,19 @@ PAGES[""] = {
       </div>
     </section>
 
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sechead sechead--row reveal">
+          <div>
+            <h2>Guías para resolver tus dudas</h2>
+            <p>Lo que más nos preguntan antes de un tratamiento, explicado con calma.</p>
+          </div>
+          <a class="link" href="#{rel}guias/">Ver todas las guías #{ARROW}</a>
+        </div>
+        <ul class="rows reveal">#{related_rows(rel, GUIDES.map { |g| "guias/#{g[:slug]}/" })}</ul>
+      </div>
+    </section>
+
     <section class="section section--blush">
       <div class="wrap faq">
         <div class="sechead reveal"><h2>Preguntas frecuentes</h2></div>
@@ -459,6 +489,8 @@ CATEGORIES.each do |c|
           <ul class="rows reveal">#{rows(rel, c[:slug])}</ul>
         </div>
       </section>
+      #{compare_table(rel, c[:slug])}
+      #{prep_section}
       #{c[:slug] == "armonizacion-facial" ? %(<section class="section section--blush"><div class="wrap"><div class="sechead sechead--row reveal"><div><h2>Resultados</h2></div><a class="link" href="#{rel}resultados/">Ver todos #{ARROW}</a></div><div class="results results--home">#{RESULTS[1, 3].map { |f, cap| result_fig(rel, f, cap) }.join}</div><p class="note">#{RESULT_NOTE}</p></div></section>) : ""}
       #{cta_band}
     HTML
@@ -474,7 +506,113 @@ WHAT_TITLES = {
   "depilacion-laser" => "¿Cómo funciona la depilación láser?",
 }
 
+# ---------------------------------------------------------------- bloques de contenido ampliado
+# nombre y descripción corta de cualquier página interna (para enlaces relacionados)
+def page_name(p)
+  fixed = { "resultados/" => "Resultados de pacientes", "contacto/" => "Contacto y citas",
+            "depilacion-laser/" => "Depilación láser", "faciales/" => "Faciales: limpieza y peeling" }
+  return fixed[p] if fixed[p]
+  g = GUIDES.find { |x| "guias/#{x[:slug]}/" == p }
+  return g[:title] if g
+  s = SERVICES.values.flatten.find { |x| p.end_with?("/#{x[:slug]}/") }
+  s ? s[:name] : p
+end
+
+def page_desc(p)
+  fixed = { "resultados/" => "Antes y después de pacientes de la Dra. Laura.", "contacto/" => "Agenda tu valoración por WhatsApp.",
+            "depilacion-laser/" => LASER[:lead], "faciales/" => "Limpieza facial profunda y peeling con las esteticistas del equipo." }
+  return fixed[p] if fixed[p]
+  g = GUIDES.find { |x| "guias/#{x[:slug]}/" == p }
+  return g[:lead] if g
+  s = SERVICES.values.flatten.find { |x| p.end_with?("/#{x[:slug]}/") }
+  s ? s[:short] : ""
+end
+
+def related_rows(rel, paths)
+  paths.map { |p| %(<li><a href="#{rel}#{p}"><span class="rows__name">#{h(page_name(p))}</span><span class="rows__desc">#{h(page_desc(p))}</span>#{ARROW}</a></li>) }.join("\n")
+end
+
+def facts_table(list, caption = "Datos de la cita", head = nil)
+  thead = head ? %(<thead><tr><th scope="col">#{h(head[0])}</th><th scope="col">#{h(head[1])}</th></tr></thead>) : ""
+  rows_html = list.map { |k, v| %(<tr><th scope="row">#{h(k)}</th><td>#{h(v)}</td></tr>) }.join
+  %(<table class="facts"><caption class="sr">#{h(caption)}</caption>#{thead}<tbody>#{rows_html}</tbody></table>)
+end
+
+def compare_table(rel, cat)
+  cmp = COMPARE[cat]
+  head = cmp[:cols].map { |x| %(<th scope="col">#{h(x)}</th>) }.join
+  body = cmp[:rows].map { |row|
+    slug = row[0]
+    s = SERVICES[cat].find { |x| x[:slug] == slug }
+    cells = row[1..-1].each_with_index.map { |v, i| %(<td data-label="#{h(cmp[:cols][i + 1])}">#{h(v)}</td>) }.join
+    %(<tr><th scope="row"><a href="#{rel}#{cat}/#{slug}/">#{h(s[:name])}</a></th>#{cells}</tr>)
+  }.join
+  <<~HTML
+    <section class="section section--blush">
+      <div class="wrap">
+        <div class="sechead reveal"><h2>#{h(cmp[:title])}</h2><p>#{h(cmp[:intro])}</p></div>
+        <div class="reveal"><table class="compare"><thead><tr>#{head}</tr></thead><tbody>#{body}</tbody></table></div>
+        #{provisional("PROVISIONAL: tiempos orientativos, por validar con la Dra. Laura según los productos que usa")}
+      </div>
+    </section>
+  HTML
+end
+
+def prep_section
+  <<~HTML
+    <section class="section">
+      <div class="wrap split split--top">
+        <div class="split__text reveal">
+          <h2>Antes de tu valoración</h2>
+          <p>Unos pocos datos ayudan a que la cita rinda y a que el plan sea seguro para ti.</p>
+        </div>
+        <div class="reveal">#{checks(PREP)}</div>
+      </div>
+    </section>
+  HTML
+end
+
+def zones_section(x)
+  return "" unless x && x[:zones]
+  <<~HTML
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sechead reveal"><h2>Zonas que se pueden tratar</h2><p>Qué zonas tratar se decide en la valoración, según tu rostro.</p></div>
+        <ul class="zones reveal">#{x[:zones].map { |z| "<li>#{h(z)}</li>" }.join}</ul>
+      </div>
+    </section>
+  HTML
+end
+
+def safety_section(rel, x)
+  return "" unless x
+  <<~HTML
+    <section class="section section--blush">
+      <div class="wrap split split--top">
+        <div class="split__text reveal">
+          <h2>Cuándo no se recomienda</h2>
+          <p>En estos casos el tratamiento se pospone o se valora con más cuidado. Cuéntalo siempre en la valoración.</p>
+          #{checks(x[:notfor])}
+        </div>
+        <div class="split__text reveal">
+          <h2>Efectos posibles</h2>
+          <p>Como todo procedimiento, puede tener efectos. La mayoría son leves y pasajeros.</p>
+          #{checks(x[:effects])}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="sechead reveal"><h2>También te puede interesar</h2></div>
+        <ul class="rows reveal">#{related_rows(rel, x[:related])}</ul>
+      </div>
+    </section>
+  HTML
+end
+
 def service_body(rel, s, crumbs, extra = "")
+  x = EXTRA[s[:slug]]
+  facts = x ? %(<h3 class="h3-gap">La cita en resumen</h3>#{facts_table(x[:facts])}) : ""
   <<~HTML
     #{page_head(rel, s[:h1], s[:lead], crumbs, [s[:photo], s[:photo_alt]])}
     <section class="section">
@@ -482,6 +620,7 @@ def service_body(rel, s, crumbs, extra = "")
         <div class="split__text reveal">
           <h2>#{WHAT_TITLES[s[:slug]]}</h2>
           #{s[:what].map { |p| "<p>#{h(p)}</p>" }.join("\n")}
+          #{facts}
           #{provisional}
         </div>
         <aside class="aside reveal">
@@ -491,6 +630,7 @@ def service_body(rel, s, crumbs, extra = "")
         </aside>
       </div>
     </section>
+    #{zones_section(x)}
     #{extra}
     <section class="section section--blush">
       <div class="wrap">
@@ -511,6 +651,7 @@ def service_body(rel, s, crumbs, extra = "")
         </div>
       </div>
     </section>
+    #{safety_section(rel, x)}
     #{cta_band("Agenda tu valoración de #{s[:name].sub(/ \(.*\)/, '').downcase.sub('radiesse', 'Radiesse')}")}
   HTML
 end
@@ -533,6 +674,56 @@ PAGES["depilacion-laser/"] = {
     service_body(rel, LASER, [[nil, "Depilación láser"]], zones)
   },
 }
+
+# ---------------------------------------------------------------- guías
+PAGES["guias/"] = {
+  title: "Guías de armonización facial y cuidado de la piel | Dra. Laura",
+  desc: "Guías de la Dra. Laura Alejandra Pérez en Bogotá: diferencias entre bótox y ácido hialurónico, cuánto dura cada relleno y cuidados después del tratamiento.",
+  body: lambda { |rel| <<~HTML },
+    #{page_head(rel, "Guías para resolver tus dudas", "Lo que más nos preguntan antes y después de un tratamiento, explicado de forma sencilla.", [[nil, "Guías"]])}
+    <section class="section section--tight">
+      <div class="wrap">
+        <ul class="rows reveal">#{related_rows(rel, GUIDES.map { |g| "guias/#{g[:slug]}/" })}</ul>
+        #{provisional("PROVISIONAL: guías con información general, por validar con la Dra. Laura")}
+      </div>
+    </section>
+    #{cta_band}
+  HTML
+}
+
+def guide_body(rel, g)
+  secs = g[:sections].each_with_index.map { |(t, ps), i|
+    tbl = (i == 0 && g[:table]) ? facts_table(g[:table], "Duración aproximada por zona", ["Zona", "Duración aproximada"]) : ""
+    %(<h2>#{h(t)}</h2>\n#{ps.map { |p| "<p>#{h(p)}</p>" }.join("\n")}\n#{tbl})
+  }.join("\n")
+  <<~HTML
+    #{page_head(rel, g[:title], g[:lead], [["guias/", "Guías"], [nil, g[:title]]], [g[:photo], g[:photo_alt]])}
+    <section class="section section--tight">
+      <div class="wrap article reveal">
+        #{secs}
+        <p class="byline">Información general. No reemplaza una valoración: cada rostro es distinto.</p>
+        #{provisional}
+      </div>
+    </section>
+    <section class="section section--blush">
+      <div class="wrap">
+        <div class="sechead reveal"><h2>Relacionado</h2></div>
+        <ul class="rows reveal">#{related_rows(rel, g[:links])}</ul>
+      </div>
+    </section>
+    #{cta_band}
+  HTML
+end
+
+GUIDES.each do |g|
+  path = "guias/#{g[:slug]}/"
+  PAGE_LD[path] << { "@context" => "https://schema.org", "@type" => "Article", "headline" => g[:title], "description" => g[:desc],
+                     "inLanguage" => "es-CO", "mainEntityOfPage" => "#{SITE}/#{path}", "image" => "#{SITE}/assets/img/#{g[:photo]}",
+                     "datePublished" => HOY, "dateModified" => HOY,
+                     "author" => { "@type" => "Person", "name" => NAME, "url" => "#{SITE}/dra-laura/" },
+                     "publisher" => { "@id" => "#{SITE}/#negocio" } }
+  PAGES[path] = { title: g[:seo_title], desc: g[:desc], body: lambda { |rel| guide_body(rel, g) } }
+end
 
 # ---------------------------------------------------------------- resultados
 PAGES["resultados/"] = {
@@ -558,7 +749,7 @@ PAGES["resultados/"] = {
 # ---------------------------------------------------------------- la doctora
 PAGES["dra-laura/"] = {
   title: "Dra. Laura Alejandra Pérez | Armonización facial en Bogotá",
-  desc: "Conoce a la Dra. Laura Alejandra Pérez, máster en armonización orofacial (Universidad Europea Miguel de Cervantes, GEH), con formación en Colombia, Brasil y España.",
+  desc: "Conoce a la Dra. Laura Alejandra Pérez, máster en armonización orofacial (Universidad Europea Miguel de Cervantes) con formación en Brasil y España.",
   body: lambda { |rel| <<~HTML },
     #{page_head(rel, "Dra. Laura Alejandra Pérez", "Máster en armonización orofacial, con formación en Colombia, Brasil y España. Su trabajo tiene un objetivo: resaltar tu belleza natural.", [[nil, "La Dra. Laura"]], ["dra-laura-consultorio.jpg", "La Dra. Laura Alejandra Pérez en su consultorio en Bogotá"])}
     <section class="section">

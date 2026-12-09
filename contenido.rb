@@ -172,7 +172,7 @@ SERVICES = {
 LASER = {
   slug: "depilacion-laser", name: "Depilación láser", kind: "therapy",
   title: "Depilación láser en Bogotá | Dra. Laura Alejandra Pérez",
-  desc: "Depilación láser en Bogotá con el equipo de la Dra. Laura Alejandra Pérez: reduce el vello de forma progresiva en rostro y cuerpo, con valoración previa de tu piel.",
+  desc: "Depilación láser en Bogotá con el equipo de la Dra. Laura Alejandra Pérez: reduce el vello en rostro y cuerpo, con valoración previa de tu piel.",
   h1: "Depilación láser en Bogotá",
   lead: "Reduce el vello de forma progresiva y olvídate de la cuchilla y la cera.",
   what: [

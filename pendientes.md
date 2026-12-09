@@ -28,3 +28,9 @@ Nada de esto se inventó: todo lo marcado como PENDIENTE o PROVISIONAL en la web
 - `INDEXAR = true` y `SITE` con el dominio definitivo al conectar el dominio. Si se publica en GitHub Pages, `BASE = "/nombre-del-repo/"`.
 - Mapa del consultorio en Contacto cuando haya dirección.
 - Fecha de vigencia en la política de datos = fecha de publicación.
+
+## Contenido ampliado (2026-12-08) — validar con la Dra. Laura
+- Archivo `contenido-extra.rb`: datos de la cita, zonas, cuándo no se recomienda, efectos posibles y preguntas extra de cada tratamiento. Son datos generales y orientativos: revisar tiempos, duraciones y zonas según los productos y técnicas que ella usa, y quitar lo que no ofrezca (por ejemplo masetero/bruxismo, sonrisa gingival, cuello y escote, espalda en limpieza).
+- Tablas comparativas en Armonización facial y Faciales: duraciones aproximadas por validar.
+- Guías nuevas en `/guias/`: bótox o ácido hialurónico, cuánto dura el ácido hialurónico, cuidados después del relleno de labios. Que la Dra. las lea y apruebe; si quiere, se firman con su nombre.
+- Depilación láser: confirmar número habitual de sesiones y frecuencia con el equipo que usan.
