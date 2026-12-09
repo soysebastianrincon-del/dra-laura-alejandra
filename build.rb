@@ -231,7 +231,7 @@ def nav_html(rel, path)
 end
 
 def wordmark(rel, home)
-  %(<a class="brand" href="#{home}" aria-label="#{NAME}, inicio"><img class="brand__mono" src="#{rel}assets/img/marca-monograma.png" alt="" width="46" height="55"><span class="brand__txt"><span class="brand__name">#{NAME}</span><span class="brand__sub">Armonización facial</span></span></a>)
+  %(<a class="brand" href="#{home}" aria-label="#{NAME}, inicio"><img class="brand__mono" src="#{rel}assets/img/marca-monograma.png" alt="" width="46" height="55"><span class="brand__txt"><span class="brand__name" translate="no">#{NAME}</span><span class="brand__sub">Armonización facial</span></span></a>)
 end
 
 def layout(path, title, desc, body_lambda, opts = {})
