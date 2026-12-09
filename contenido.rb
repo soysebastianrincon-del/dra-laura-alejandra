@@ -1,0 +1,196 @@
+# encoding: utf-8
+#
+# Contenido de los servicios (lo usa build.rb).
+# Son textos generales: la Dra. y su equipo deben validarlos (ver pendientes.md).
+# Para cambiar un texto, edítalo aquí y corre `ruby build.rb`.
+#
+# Cada servicio:
+#   slug, name, menu (línea corta para el menú), short (fila en listados),
+#   title (etiqueta <title>), desc (meta description), h1, lead,
+#   what (párrafos), for (para quién), steps (cómo es la cita),
+#   after (cuidados), faq, photo, photo_alt, kind (procedure | therapy)
+
+CATEGORIES = [
+  { slug: "armonizacion-facial", name: "Armonización facial",
+    title: "Armonización facial en Bogotá | Dra. Laura Alejandra Pérez",
+    desc: "Armonización facial en Bogotá con la Dra. Laura Alejandra Pérez: bótox, relleno de labios, ácido hialurónico, Radiesse e hilos tensores. Resultados naturales.",
+    h1: "Armonización facial en Bogotá",
+    lead: "Procedimientos de medicina estética para equilibrar las proporciones del rostro y resaltar tu belleza natural, sin cambiar quién eres.",
+    intro: "La armonización facial no es llenar ni congelar: es mirar el rostro completo, entender sus proporciones y decidir con cuidado qué tratar y qué no. Por eso cada plan empieza con una valoración y se hace a la medida de tu rostro.",
+    photo: "perfil-armonizacion-facial.jpg", photo_alt: "Paciente de perfil en el consultorio de la Dra. Laura Alejandra Pérez" },
+  { slug: "faciales", name: "Faciales",
+    title: "Limpieza facial y peeling en Bogotá | Dra. Laura Pérez",
+    desc: "Faciales en Bogotá con esteticistas del equipo de la Dra. Laura Alejandra Pérez: limpieza facial profunda y peeling para una piel más sana y luminosa.",
+    h1: "Faciales en Bogotá: limpieza y peeling",
+    lead: "Tratamientos de cuidado de la piel realizados por las esteticistas del equipo, con el respaldo de la Dra. Laura.",
+    intro: "Una piel limpia y sana es la base de cualquier tratamiento. Los faciales mejoran la textura, el brillo y los poros, y preparan la piel para que los procedimientos de armonización luzcan mejor.",
+    photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel luminosa de una paciente después de su tratamiento" },
+]
+
+SERVICES = {
+  "armonizacion-facial" => [
+    { slug: "full-face", name: "Full face", kind: "procedure",
+      menu: "Plan completo para todo el rostro",
+      short: "Un plan que combina varias técnicas para equilibrar todo el rostro en lugar de tratar una sola zona.",
+      title: "Full face en Bogotá: armonización facial completa",
+      desc: "Full face en Bogotá con la Dra. Laura Alejandra Pérez: plan de armonización facial completa con toxina, ácido hialurónico y bioestimuladores según tu rostro.",
+      h1: "Full face: armonización de todo el rostro",
+      lead: "Un plan pensado para el rostro completo, que combina técnicas para lograr un resultado equilibrado y natural.",
+      what: [
+        "El full face es un plan de armonización que mira el rostro como un todo: frente, mirada, pómulos, nariz, labios, mentón y mandíbula. En lugar de corregir una sola zona, busca que todas se vean proporcionadas entre sí.",
+        "Según lo que necesite tu rostro, el plan puede combinar toxina botulínica, ácido hialurónico y bioestimuladores como Radiesse. Se puede hacer en una sola cita o por etapas.",
+      ],
+      for: ["Quieres un cambio armónico y natural, no una zona aislada", "Notas cansancio, pérdida de volumen o asimetrías", "Buscas un plan claro de qué hacer y en qué orden"],
+      steps: [["Valoración", "La Dra. analiza tus proporciones, tu piel y lo que te gustaría mejorar."], ["Plan a la medida", "Se define qué zonas tratar, con qué producto y en qué orden."], ["Procedimiento", "Se aplica con anestesia tópica y técnicas que cuidan la naturalidad."], ["Control", "Se revisa el resultado y se ajusta si hace falta."]],
+      after: ["Evitar ejercicio intenso, sol directo y calor fuerte las primeras 24 a 48 horas", "No masajear las zonas tratadas salvo indicación", "Es normal algo de inflamación o pequeños morados que bajan en pocos días"],
+      faq: [["¿El resultado se ve exagerado?", "El objetivo del full face es lo contrario: que el rostro se vea descansado y proporcionado. Las cantidades se definen en la valoración según tu rostro."], ["¿Se hace todo en una cita?", "Depende del plan. A veces se hace en una sola sesión y otras veces por etapas para ver cómo responde tu rostro."]],
+      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Rostro armónico y natural de una paciente de la Dra. Laura" },
+
+    { slug: "toxina-botulinica", name: "Toxina botulínica (bótox)", kind: "procedure",
+      menu: "Líneas de expresión de frente y mirada",
+      short: "Suaviza las líneas de expresión de la frente, el entrecejo y las patas de gallo.",
+      title: "Bótox en Bogotá: toxina botulínica | Dra. Laura Pérez",
+      desc: "Aplicación de toxina botulínica (bótox) en Bogotá con la Dra. Laura Alejandra Pérez para suavizar líneas de expresión con un resultado natural.",
+      h1: "Toxina botulínica (bótox) en Bogotá",
+      lead: "Suaviza las líneas de expresión y da un aspecto descansado, manteniendo la expresión natural de tu rostro.",
+      what: [
+        "La toxina botulínica relaja de forma temporal los músculos que forman las arrugas de expresión. Así se suavizan las líneas de la frente, el entrecejo y las patas de gallo, y se previene que se marquen más.",
+        "Bien aplicada, no congela el rostro: sigues expresándote, pero con la piel más lisa. El efecto aparece en los días siguientes y dura varios meses; el tiempo exacto varía en cada persona.",
+      ],
+      for: ["Líneas en la frente, entrecejo o patas de gallo", "Quieres prevenir que las arrugas se marquen", "Buscas un cambio sutil y rápido, sin cirugía"],
+      steps: [["Valoración", "Se revisa tu expresión en movimiento y en reposo."], ["Marcación", "Se definen los puntos exactos según tus músculos."], ["Aplicación", "Microinyecciones con aguja muy fina; toma pocos minutos."], ["Control", "Revisión a los días para ver el efecto y retocar si hace falta."]],
+      after: ["No acostarse ni agachar la cabeza durante las primeras 4 horas", "No masajear la zona ni hacer ejercicio intenso ese día", "El efecto completo se ve entre los 7 y 15 días"],
+      faq: [["¿Me voy a ver congelada?", "No es la idea. La dosis y los puntos se eligen para suavizar las arrugas manteniendo tu expresión."], ["¿Cuánto dura el efecto?", "Por lo general varios meses. Depende de tu metabolismo, tu músculo y la zona tratada; en la valoración te dan una idea para tu caso."]],
+      photo: "perfil-armonizacion-facial.jpg", photo_alt: "Paciente con piel lisa y expresión natural en el consultorio" },
+
+    { slug: "relleno-de-labios", name: "Relleno de labios", kind: "procedure",
+      menu: "Volumen, contorno e hidratación",
+      short: "Volumen, contorno e hidratación de labios con ácido hialurónico, del natural al más voluminoso.",
+      title: "Relleno de labios en Bogotá con ácido hialurónico",
+      desc: "Relleno de labios con ácido hialurónico en Bogotá con la Dra. Laura Alejandra Pérez: volumen, perfilado e hidratación a tu medida, del natural al doll lips.",
+      h1: "Relleno de labios con ácido hialurónico en Bogotá",
+      lead: "Volumen, contorno e hidratación a tu medida: desde un cambio sutil hasta unos labios con más volumen.",
+      what: [
+        "El relleno de labios con ácido hialurónico da volumen, define el contorno y mejora la hidratación. El ácido hialurónico es una sustancia que el cuerpo ya produce y se va reabsorbiendo con el tiempo.",
+        "Tú decides el estilo junto con la Dra.: un resultado natural que solo hidrate y perfile, o más volumen para las amantes de unos labios marcados. Después del procedimiento la inflamación baja entre un 30 y un 40 % en los días siguientes y la forma se mantiene.",
+      ],
+      for: ["Labios finos o con poco volumen", "Asimetrías o contorno poco definido", "Labios secos o con líneas finas"],
+      steps: [["Valoración", "Se habla del estilo que buscas y de la proporción con tu rostro."], ["Anestesia", "Crema anestésica para que el procedimiento sea cómodo."], ["Aplicación", "El ácido hialurónico se aplica por capas para controlar la forma."], ["Control", "Revisión cuando baja la inflamación para ver el resultado final."]],
+      after: ["La inflamación de los primeros días es normal y baja de forma progresiva", "Evitar besos fuertes, pitillos y calor intenso las primeras 24 a 48 horas", "No masajear los labios salvo indicación de la Dra."],
+      faq: [["¿Duele?", "Se usa crema anestésica y la mayoría de productos traen anestesia; se siente una molestia leve."], ["¿Se puede ver natural?", "Sí. La cantidad y la técnica se ajustan al estilo que quieras, desde solo hidratar hasta dar más volumen."], ["¿Cuánto dura?", "Por lo general varios meses; depende del producto, de tu metabolismo y de la cantidad aplicada."]],
+      photo: "resultado-labios-acido-hialuronico.jpg", photo_alt: "Paciente con labios hidratados después de un relleno con ácido hialurónico" },
+
+    { slug: "acido-hialuronico", name: "Ácido hialurónico", kind: "procedure",
+      menu: "Ojeras, pómulos, mentón y mandíbula",
+      short: "Devuelve volumen y define pómulos, mentón, mandíbula y ojeras.",
+      title: "Ácido hialurónico en Bogotá: pómulos, ojeras y mentón",
+      desc: "Rellenos con ácido hialurónico en Bogotá con la Dra. Laura Alejandra Pérez: ojeras, pómulos, mentón, mandíbula y surcos con resultados naturales.",
+      h1: "Ácido hialurónico en Bogotá",
+      lead: "Devuelve volumen y define el contorno del rostro en ojeras, pómulos, mentón y mandíbula.",
+      what: [
+        "Con los años el rostro pierde volumen y soporte. El ácido hialurónico permite reponerlo en zonas puntuales para mejorar la proporción y dar un aspecto más descansado.",
+        "Se usa también para perfilar: definir la mandíbula, proyectar el mentón o levantar el pómulo. Cada zona usa un tipo de producto distinto, que se elige en la valoración.",
+      ],
+      for: ["Ojeras hundidas o mirada cansada", "Pómulos, mentón o mandíbula poco definidos", "Surcos marcados alrededor de la boca"],
+      steps: [["Valoración", "Se analiza la estructura del rostro y la zona a tratar."], ["Elección del producto", "Cada zona necesita una densidad diferente de ácido hialurónico."], ["Aplicación", "Con aguja o cánula, según la zona, para mayor seguridad."], ["Control", "Revisión del resultado una vez baja la inflamación."]],
+      after: ["Pueden aparecer inflamación o morados leves los primeros días", "Evitar ejercicio intenso, sauna y sol directo 48 horas", "Dormir boca arriba la primera noche si se trató el rostro medio"],
+      faq: [["¿El ácido hialurónico es seguro?", "Es una sustancia que el cuerpo ya produce y se reabsorbe con el tiempo. La valoración sirve para revisar tu caso y elegir el producto y la técnica adecuados."], ["¿Se puede retirar?", "El ácido hialurónico se puede disolver con una enzima si fuera necesario; la Dra. te explica cuándo se usa."]],
+      photo: "perfil-armonizacion-facial.jpg", photo_alt: "Perfil de una paciente con mentón y mandíbula definidos" },
+
+    { slug: "radiesse", name: "Radiesse", kind: "procedure",
+      menu: "Bioestimulador de colágeno",
+      short: "Bioestimulador que ayuda a tu piel a producir colágeno para mejorar firmeza y flacidez.",
+      title: "Radiesse en Bogotá: bioestimulador de colágeno",
+      desc: "Radiesse en Bogotá con la Dra. Laura Alejandra Pérez: bioestimulador de colágeno para mejorar la firmeza, la flacidez y el contorno del rostro.",
+      h1: "Radiesse en Bogotá: bioestimulador de colágeno",
+      lead: "Estimula la producción de colágeno de tu propia piel para mejorar la firmeza y el soporte del rostro.",
+      what: [
+        "Radiesse es un bioestimulador a base de hidroxiapatita de calcio. Además de dar un soporte inmediato, estimula a la piel para que produzca su propio colágeno, por lo que la mejoría sigue avanzando en las semanas siguientes.",
+        "Se usa para mejorar la flacidez, definir el contorno de la mandíbula y dar firmeza. Según el caso, se aplica concentrado o diluido.",
+      ],
+      for: ["Flacidez leve o moderada del rostro", "Pérdida de firmeza en el contorno mandibular", "Quieres mejorar la calidad de la piel a mediano plazo"],
+      steps: [["Valoración", "Se revisa la calidad de la piel y el grado de flacidez."], ["Plan", "Se define la dilución y las zonas a tratar."], ["Aplicación", "Con cánula, a través de pocos puntos de entrada."], ["Control", "Seguimiento para valorar la respuesta de tu piel."]],
+      after: ["Seguir las indicaciones de masaje que te dé la Dra., si aplica", "Evitar calor intenso y ejercicio fuerte 48 horas", "La mejoría en firmeza se nota de forma progresiva"],
+      faq: [["¿Radiesse es lo mismo que el ácido hialurónico?", "No. El ácido hialurónico repone volumen; Radiesse además estimula a tu piel para producir colágeno y mejorar la firmeza."], ["¿Cuándo se ven los resultados?", "Hay un efecto inicial de soporte y luego una mejoría progresiva en las semanas siguientes, a medida que la piel produce colágeno."]],
+      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel firme y luminosa de una paciente" },
+
+    { slug: "hilos-tensores", name: "Hilos tensores", kind: "procedure",
+      menu: "Efecto lifting sin cirugía",
+      short: "Reposicionan y dan soporte a los tejidos para un efecto lifting sin cirugía.",
+      title: "Hilos tensores en Bogotá: lifting sin cirugía",
+      desc: "Hilos tensores en Bogotá con la Dra. Laura Alejandra Pérez para dar soporte, levantar y estimular colágeno sin cirugía.",
+      h1: "Hilos tensores en Bogotá",
+      lead: "Levantan y dan soporte a los tejidos del rostro para un efecto lifting, sin cirugía y con poca recuperación.",
+      what: [
+        "Los hilos tensores son hilos reabsorbibles que se colocan bajo la piel para reposicionar los tejidos y estimular la producción de colágeno. Ayudan a levantar zonas como el pómulo, la línea de la mandíbula o las cejas.",
+        "Con el tiempo los hilos se reabsorben, pero el colágeno que estimulan sigue dando soporte. El tipo y número de hilos se define en la valoración.",
+      ],
+      for: ["Flacidez leve o moderada", "Caída del pómulo o de la línea mandibular", "Buscas un efecto de levantamiento sin cirugía"],
+      steps: [["Valoración", "Se define si los hilos son la mejor opción para tu caso."], ["Marcación", "Se trazan los vectores de tracción en el rostro."], ["Colocación", "Con anestesia local, a través de pocos puntos de entrada."], ["Control", "Revisión para ver la evolución y el asentamiento de los hilos."]],
+      after: ["Evitar abrir mucho la boca y masajear el rostro las primeras semanas", "Dormir boca arriba los primeros días", "Es normal una sensación de tirantez que mejora sola"],
+      faq: [["¿Los hilos se notan?", "No deberían notarse; se colocan bajo la piel. En los primeros días puede sentirse tirantez o pequeños pliegues que se asientan solos."], ["¿Cuánto dura el efecto?", "Depende del tipo de hilo y de tu piel. En la valoración te explican qué esperar en tu caso."]],
+      photo: "perfil-armonizacion-facial.jpg", photo_alt: "Perfil de una paciente con contorno facial definido" },
+  ],
+
+  "faciales" => [
+    { slug: "limpieza-facial", name: "Limpieza facial profunda", kind: "therapy",
+      menu: "Poros, puntos negros y luminosidad",
+      short: "Limpia en profundidad, retira puntos negros y deja la piel más fresca y luminosa.",
+      title: "Limpieza facial profunda en Bogotá",
+      desc: "Limpieza facial profunda en Bogotá con las esteticistas del equipo de la Dra. Laura Alejandra Pérez: poros limpios, menos puntos negros y piel luminosa.",
+      h1: "Limpieza facial profunda en Bogotá",
+      lead: "Una limpieza a fondo para retirar impurezas y puntos negros y devolverle luz a tu piel.",
+      what: [
+        "La limpieza facial profunda retira el exceso de grasa, las células muertas y las impurezas que tapan los poros. Mejora la textura de la piel y ayuda a que los productos que usas en casa funcionen mejor.",
+        "La realizan las esteticistas del equipo, que adaptan cada paso a tu tipo de piel.",
+      ],
+      for: ["Poros abiertos, puntos negros o brillo", "Piel opaca o con textura irregular", "Quieres preparar la piel antes de un procedimiento o un evento"],
+      steps: [["Diagnóstico de piel", "Se revisa tu tipo de piel para elegir los productos."], ["Limpieza y exfoliación", "Se retiran maquillaje, grasa y células muertas."], ["Extracción", "Se limpian los poros y se retiran los puntos negros."], ["Mascarilla e hidratación", "Se calma la piel y se protege."]],
+      after: ["Usar protector solar los días siguientes", "Evitar maquillaje pesado el mismo día", "No manipular la piel ni usar exfoliantes fuertes por unos días"],
+      faq: [["¿Cada cuánto se recomienda?", "Depende de tu tipo de piel; la esteticista te dará una recomendación después de la primera sesión."], ["¿La piel queda roja?", "Puede quedar un poco sensible unas horas, sobre todo después de la extracción; luego se normaliza."]],
+      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel limpia y luminosa después de una limpieza facial" },
+
+    { slug: "peeling", name: "Peeling", kind: "therapy",
+      menu: "Manchas, textura y marcas",
+      short: "Renueva la superficie de la piel para mejorar manchas, textura y marcas.",
+      title: "Peeling facial en Bogotá: manchas y textura",
+      desc: "Peeling facial en Bogotá con el equipo de la Dra. Laura Alejandra Pérez: renueva la piel y mejora manchas, textura, marcas y luminosidad.",
+      h1: "Peeling facial en Bogotá",
+      lead: "Renueva la piel para mejorar manchas, textura irregular y marcas, y recuperar la luminosidad.",
+      what: [
+        "El peeling aplica ácidos sobre la piel para retirar las capas más superficiales y estimular su renovación. El resultado es una piel más uniforme, con mejor textura y más luz.",
+        "Hay peelings de distinta intensidad. El tipo y el número de sesiones se definen según tu piel y lo que quieras mejorar.",
+      ],
+      for: ["Manchas, tono desigual o melasma (según valoración)", "Marcas de acné o textura irregular", "Piel opaca o con poros dilatados"],
+      steps: [["Valoración de piel", "Se elige el tipo de peeling según tu piel y tu objetivo."], ["Preparación", "Limpieza y desengrase de la piel."], ["Aplicación", "Se aplica el peeling y se controla el tiempo de acción."], ["Neutralización y cuidado", "Se calma la piel y se aplica protección."]],
+      after: ["Protector solar todos los días: es indispensable", "Puede haber descamación leve unos días; no arrancar la piel", "Evitar sol directo, piscina y exfoliantes durante la recuperación"],
+      faq: [["¿Me voy a pelar mucho?", "Depende del tipo de peeling. Los superficiales casi no se notan; los más profundos producen una descamación que dura unos días."], ["¿Se puede hacer en cualquier época?", "Se recomienda cuidar mucho la exposición al sol. La esteticista te indicará el mejor momento según tu piel y tus planes."]],
+      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel uniforme y luminosa de una paciente" },
+  ],
+}
+
+LASER = {
+  slug: "depilacion-laser", name: "Depilación láser", kind: "therapy",
+  title: "Depilación láser en Bogotá | Dra. Laura Alejandra Pérez",
+  desc: "Depilación láser en Bogotá con el equipo de la Dra. Laura Alejandra Pérez: reduce el vello de forma progresiva en rostro y cuerpo, con valoración previa de tu piel.",
+  h1: "Depilación láser en Bogotá",
+  lead: "Reduce el vello de forma progresiva y olvídate de la cuchilla y la cera.",
+  what: [
+    "La depilación láser dirige energía de luz al folículo del vello para debilitarlo. Con varias sesiones el vello se reduce de forma progresiva y el que vuelve a salir es más fino.",
+    "El número de sesiones depende de tu tipo de piel, el color y grosor del vello y la zona. Antes de empezar se valora tu piel para ajustar el equipo de forma segura.",
+  ],
+  zones: ["Rostro y bozo", "Axilas", "Brazos", "Piernas completas o medias piernas", "Abdomen y espalda", "Zona íntima (bikini)"],
+  for: ["Te cansaste de la cuchilla, la cera o los vellos encarnados", "Vello en rostro o cuerpo que quieres reducir", "Buscas una solución progresiva y duradera"],
+  steps: [["Valoración", "Se revisa tu tipo de piel y de vello."], ["Preparación", "La zona debe venir rasurada; nada de cera ni pinzas."], ["Sesión", "El láser se pasa por la zona; se siente como un leve calor o pinchazo."], ["Plan de sesiones", "Se programan las sesiones según el ciclo de crecimiento del vello."]],
+  after: ["Evitar el sol y usar protector solar en la zona", "No usar cera ni pinzas entre sesiones; solo rasuradora", "Puede haber un leve enrojecimiento que pasa en horas"],
+  faq: [["¿Cuántas sesiones necesito?", "Depende de tu piel, tu vello y la zona. Se necesitan varias sesiones espaciadas; en la valoración te dan un estimado."], ["¿Duele?", "Se siente como un pinchazo o calor rápido. La mayoría de personas lo tolera bien."], ["¿Sirve para todo tipo de piel?", "Se valora tu piel antes de empezar para ajustar el equipo de forma segura."]],
+  photo: "perfil-armonizacion-facial.jpg", photo_alt: "Piel suave en el consultorio de la Dra. Laura",
+}
+
+FAQ_HOME = [
+  ["¿Cómo agendo una cita?", "Por WhatsApp. Escríbenos qué tratamiento te interesa y te respondemos para coordinar la valoración."],
+  ["¿Necesito una valoración antes del procedimiento?", "Sí. En la valoración la Dra. revisa tu rostro, resuelve tus dudas y define contigo un plan a tu medida. Así se eligen el producto y la cantidad adecuados."],
+  ["¿Los resultados se ven naturales?", "Esa es la idea de su trabajo: resaltar tu belleza natural. Tú decides el estilo y la Dra. te orienta para que el resultado vaya con tu rostro."],
+  ["¿Quién hace los faciales y la depilación láser?", "Los faciales los realizan las esteticistas del equipo de la Dra. Laura. La depilación láser se hace con valoración previa de tu piel."],
+  ["¿Dónde están ubicados?", "En Bogotá. Escríbenos por WhatsApp y te enviamos la dirección y la ubicación."],
+]

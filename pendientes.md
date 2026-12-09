@@ -1,0 +1,30 @@
+# Pendientes — Dra. Laura Alejandra Pérez
+
+Nada de esto se inventó: todo lo marcado como PENDIENTE o PROVISIONAL en la web sale de esta lista. **La web no se publica en el dominio definitivo sin los puntos marcados con 🔒.**
+
+## Preguntarle a la Dra.
+- 🔒 **Profesión y registro**: ¿es médica u odontóloga? Universidad, año y número de ReTHUS. Su máster es en armonización *orofacial* y se formó en FACOP (Brasil), algo típico de odontología. Hasta confirmarlo, la web dice "Dra." y nunca "médica".
+- **Apellido**: el logo dice "Laura Alejandra Pérez" pero el usuario de Instagram termina en "mr". Confirmar nombre completo como quiere que aparezca.
+- 🔒 **Datos legales**: nombre legal o razón social, NIT o cédula, dirección, teléfono y correo para temas de datos personales (pie legal y política de datos).
+- **Dirección del consultorio** y horario de atención (y si hay parqueadero o indicaciones).
+- **Número de WhatsApp** visible (el enlace wa.me/message/… funciona pero no muestra el número).
+- **Precios o "desde"** de cada tratamiento, si quiere publicarlos (hoy la web no muestra precios).
+- Nombres exactos de sus estudios en Brasil (FACOP) y España (Universidad Europea Miguel de Cervantes · GEH), con años.
+- Nombres y formación de las **esteticistas** del equipo.
+- **Depilación láser**: qué zonas ofrecen, qué equipo usan y número de sesiones habitual.
+- **Faciales**: si hay más aparte de limpieza y peeling (hidrafacial, dermapen, etc.).
+- **Validar textos** de todos los servicios (marcados "PROVISIONAL: texto general, por validar con la Dra. Laura").
+- 🔒 **Autorización de las pacientes** para mostrar sus fotos de antes y después en la web (hoy se usan las que ella misma publica en Instagram).
+- 🔒 **Gmail del negocio**, dueño de Search Console y Analytics.
+- **Dominio** definitivo (en `build.rb` está `dralauraalejandraperez.com` como provisional).
+
+## Fotos
+- Todas salen de su Instagram y vienen en baja resolución (360-640 px). Pedir originales en buena calidad de: resultados, la Dra. en consulta, el consultorio (historia "ESPACIO"), el equipo láser y las esteticistas.
+- Logo en vector (SVG o PDF) o PNG grande. Hoy el monograma "LP" está redibujado con tipografía como reemplazo.
+- Imagen para compartir (Open Graph) 1200×630: hoy usa una foto cuadrada de resultados.
+
+## Técnico (al publicar)
+- `GA_ID` en `build.rb` con el ID real de Google Analytics.
+- `INDEXAR = true` y `SITE` con el dominio definitivo al conectar el dominio. Si se publica en GitHub Pages, `BASE = "/nombre-del-repo/"`.
+- Mapa del consultorio en Contacto cuando haya dirección.
+- Fecha de vigencia en la política de datos = fecha de publicación.
