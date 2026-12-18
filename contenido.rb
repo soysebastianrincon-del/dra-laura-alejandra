@@ -13,18 +13,18 @@
 CATEGORIES = [
   { slug: "armonizacion-facial", name: "Armonización facial",
     title: "Armonización facial en Bogotá | Dra. Laura Alejandra Pérez",
-    desc: "Armonización facial en Bogotá con la Dra. Laura Alejandra Pérez: bótox, relleno de labios, ácido hialurónico, Radiesse e hilos tensores. Resultados naturales.",
+    desc: "Armonización facial en Bogotá con la Dra. Laura Alejandra Pérez: relleno de labios, rinomodelación, mentón, bótox, ácido hialurónico y Radiesse.",
     h1: "Armonización facial en Bogotá",
     lead: "Procedimientos de medicina estética para equilibrar las proporciones del rostro y resaltar tu belleza natural, sin cambiar quién eres.",
     intro: "La armonización facial no es llenar ni congelar: es mirar el rostro completo, entender sus proporciones y decidir con cuidado qué tratar y qué no. Por eso cada plan empieza con una valoración y se hace a la medida de tu rostro.",
-    photo: "perfil-armonizacion-facial.jpg", photo_alt: "Paciente de perfil en el consultorio de la Dra. Laura Alejandra Pérez" },
+    photo: "dra-laura-valoracion.jpg", photo_alt: "La Dra. Laura Alejandra Pérez en una valoración de armonización facial en su consultorio de Bogotá" },
   { slug: "faciales", name: "Faciales",
     title: "Limpieza facial y peeling en Bogotá | Dra. Laura Pérez",
     desc: "Faciales en Bogotá con esteticistas del equipo de la Dra. Laura Alejandra Pérez: limpieza facial profunda y peeling para una piel más sana y luminosa.",
     h1: "Faciales en Bogotá: limpieza y peeling",
     lead: "Tratamientos de cuidado de la piel realizados por las esteticistas del equipo, con el respaldo de la Dra. Laura.",
     intro: "Una piel limpia y sana es la base de cualquier tratamiento. Los faciales mejoran la textura, el brillo y los poros, y preparan la piel para que los procedimientos de armonización luzcan mejor.",
-    photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel luminosa de una paciente después de su tratamiento" },
+    photo: "consultorio-sala.jpg", photo_alt: "Vitrinas con productos para el cuidado de la piel en el consultorio de la Dra. Laura en Bogotá" },
 ]
 
 SERVICES = {
@@ -44,7 +44,7 @@ SERVICES = {
       steps: [["Valoración", "La Dra. analiza tus proporciones, tu piel y lo que te gustaría mejorar."], ["Plan a la medida", "Se define qué zonas tratar, con qué producto y en qué orden."], ["Procedimiento", "Se aplica con anestesia tópica y técnicas que cuidan la naturalidad."], ["Control", "Se revisa el resultado y se ajusta si hace falta."]],
       after: ["Evitar ejercicio intenso, sol directo y calor fuerte las primeras 24 a 48 horas", "No masajear las zonas tratadas salvo indicación", "Es normal algo de inflamación o pequeños morados que bajan en pocos días"],
       faq: [["¿El resultado se ve exagerado?", "El objetivo del full face es lo contrario: que el rostro se vea descansado y proporcionado. Las cantidades se definen en la valoración según tu rostro."], ["¿Se hace todo en una cita?", "Depende del plan. A veces se hace en una sola sesión y otras veces por etapas para ver cómo responde tu rostro."]],
-      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Rostro armónico y natural de una paciente de la Dra. Laura" },
+      photo: "rino-labios-menton-1.jpg", photo_alt: "Perfil de una paciente antes y después de armonizar nariz, labios y mentón" },
 
     { slug: "toxina-botulinica", name: "Toxina botulínica (bótox)", kind: "procedure",
       menu: "Líneas de expresión de frente y mirada",
@@ -61,7 +61,7 @@ SERVICES = {
       steps: [["Valoración", "Se revisa tu expresión en movimiento y en reposo."], ["Marcación", "Se definen los puntos exactos según tus músculos."], ["Aplicación", "Microinyecciones con aguja muy fina; toma pocos minutos."], ["Control", "Revisión a los días para ver el efecto y retocar si hace falta."]],
       after: ["No acostarse ni agachar la cabeza durante las primeras 4 horas", "No masajear la zona ni hacer ejercicio intenso ese día", "El efecto completo se ve entre los 7 y 15 días"],
       faq: [["¿Me voy a ver congelada?", "No es la idea. La dosis y los puntos se eligen para suavizar las arrugas manteniendo tu expresión."], ["¿Cuánto dura el efecto?", "Por lo general varios meses. Depende de tu metabolismo, tu músculo y la zona tratada; en la valoración te dan una idea para tu caso."]],
-      photo: "perfil-armonizacion-facial.jpg", photo_alt: "Paciente con piel lisa y expresión natural en el consultorio" },
+      photo: "dra-laura-valoracion-2.jpg", photo_alt: "La Dra. Laura conversando con una paciente durante la valoración" },
 
     { slug: "relleno-de-labios", name: "Relleno de labios", kind: "procedure",
       menu: "Volumen, contorno e hidratación",
@@ -78,10 +78,44 @@ SERVICES = {
       steps: [["Valoración", "Se habla del estilo que buscas y de la proporción con tu rostro."], ["Anestesia", "Crema anestésica para que el procedimiento sea cómodo."], ["Aplicación", "El ácido hialurónico se aplica por capas para controlar la forma."], ["Control", "Revisión cuando baja la inflamación para ver el resultado final."]],
       after: ["La inflamación de los primeros días es normal y baja de forma progresiva", "Evitar besos fuertes, pitillos y calor intenso las primeras 24 a 48 horas", "No masajear los labios salvo indicación de la Dra."],
       faq: [["¿Duele?", "Se usa crema anestésica y la mayoría de productos traen anestesia; se siente una molestia leve."], ["¿Se puede ver natural?", "Sí. La cantidad y la técnica se ajustan al estilo que quieras, desde solo hidratar hasta dar más volumen."], ["¿Cuánto dura?", "Por lo general varios meses; depende del producto, de tu metabolismo y de la cantidad aplicada."]],
-      photo: "resultado-labios-acido-hialuronico.jpg", photo_alt: "Paciente con labios hidratados después de un relleno con ácido hialurónico" },
+      photo: "labios-efecto-natural.jpg", photo_alt: "Relleno de labios con efecto natural: antes y después" },
+
+    { slug: "rinomodelacion", name: "Rinomodelación", kind: "procedure",
+      menu: "Perfil de la nariz sin cirugía",
+      short: "Disimula la curva de la nariz y eleva la punta con ácido hialurónico, sin cirugía.",
+      title: "Rinomodelación en Bogotá sin cirugía | Dra. Laura",
+      desc: "Rinomodelación con ácido hialurónico en Bogotá con la Dra. Laura Alejandra Pérez: disimula la giba y eleva la punta de la nariz sin cirugía.",
+      h1: "Rinomodelación sin cirugía en Bogotá",
+      lead: "Mejora el perfil de tu nariz con ácido hialurónico: disimula la curva del dorso y eleva la punta, sin cirugía ni incapacidad.",
+      what: [
+        "La rinomodelación usa pequeñas cantidades de ácido hialurónico en puntos precisos de la nariz. Así se disimula la giba (la curva del dorso), se eleva la punta y el perfil se ve más recto y armónico.",
+        "No reduce el tamaño de la nariz ni corrige problemas para respirar: cambia cómo se ve tu perfil. Por eso en la valoración la Dra. te dice con sinceridad si es una buena opción para ti o si tu caso es de cirugía.",
+      ],
+      for: ["Tienes una curva o giba leve en el dorso de la nariz", "La punta se ve caída de perfil o al sonreír", "Quieres un cambio en tu perfil sin cirugía"],
+      steps: [["Valoración", "Se analiza tu nariz de frente y de perfil, junto con labios y mentón."], ["Anestesia", "Crema anestésica para que el procedimiento sea cómodo."], ["Aplicación", "Pequeñas cantidades de producto, con técnica cuidadosa por ser una zona delicada."], ["Control", "Revisión del resultado cuando baja la inflamación."]],
+      after: ["No presionar ni masajear la nariz", "Evitar gafas pesadas apoyadas en la nariz los primeros días, si así te lo indican", "Evitar ejercicio intenso, sauna y sol directo las primeras 48 horas"],
+      faq: [["¿La rinomodelación reemplaza la rinoplastia?", "No. Mejora el perfil sumando producto en puntos precisos, pero no reduce el tamaño ni cambia la estructura de la nariz. En la valoración se define si tu caso se beneficia de ella."], ["¿Cuánto dura?", "Por lo general entre 12 y 18 meses. La nariz tiene poco movimiento, por eso el resultado suele durar más que en otras zonas; depende del producto y de cada persona."]],
+      photo: "rinomodelacion-1.jpg", photo_alt: "Rinomodelación con ácido hialurónico: perfil de la nariz antes y después" },
+
+    { slug: "proyeccion-de-menton", name: "Proyección de mentón", kind: "procedure",
+      menu: "Mentón y perfil más definidos",
+      short: "Da proyección y forma al mentón con ácido hialurónico para equilibrar el perfil.",
+      title: "Proyección de mentón en Bogotá | Dra. Laura Pérez",
+      desc: "Proyección de mentón con ácido hialurónico en Bogotá con la Dra. Laura Alejandra Pérez: un perfil más definido y equilibrado, sin cirugía. Mira sus resultados.",
+      h1: "Proyección de mentón en Bogotá",
+      lead: "Un mentón con más proyección equilibra la nariz y los labios y define tu perfil, sin cirugía.",
+      what: [
+        "Cuando el mentón está poco proyectado, la nariz se ve más grande y el perfil pierde definición. Con ácido hialurónico de alta densidad se le da proyección y forma al mentón, y todo el perfil se ve más equilibrado.",
+        "La cantidad depende de tu rostro. En varios de los casos de la Dra. se trabajó con alrededor de 1 ml; en otros se hace por etapas para ver cómo responde el rostro.",
+      ],
+      for: ["Tu mentón se ve retraído o poco definido", "Sientes que tu nariz se ve grande de perfil", "Quieres un perfil más armónico sin cirugía"],
+      steps: [["Valoración", "Se analiza tu perfil completo: nariz, labios, mentón y mandíbula."], ["Anestesia", "Crema anestésica; el producto suele traer anestesia."], ["Aplicación", "El ácido hialurónico se coloca en planos profundos para dar soporte y proyección."], ["Control", "Revisión del resultado y ajuste si hace falta."]],
+      after: ["Evitar presionar o masajear el mentón salvo indicación", "Evitar ejercicio intenso, sauna y sol directo las primeras 48 horas", "Es normal algo de inflamación o sensibilidad los primeros días"],
+      faq: [["¿Se ve natural?", "Sí, cuando la cantidad va de acuerdo con tu rostro. El objetivo es equilibrar el perfil, no cambiarlo."], ["¿Cuánto dura?", "Por lo general entre 12 y 18 meses, según el producto y cada persona."]],
+      photo: "proyeccion-menton-1.jpg", photo_alt: "Proyección de mentón con ácido hialurónico: perfil antes y después" },
 
     { slug: "acido-hialuronico", name: "Ácido hialurónico", kind: "procedure",
-      menu: "Ojeras, pómulos, mentón y mandíbula",
+      menu: "Ojeras, pómulos, surcos y mandíbula",
       short: "Devuelve volumen y define pómulos, mentón, mandíbula y ojeras.",
       title: "Ácido hialurónico en Bogotá: pómulos, ojeras y mentón",
       desc: "Rellenos con ácido hialurónico en Bogotá con la Dra. Laura Alejandra Pérez: ojeras, pómulos, mentón, mandíbula y surcos con resultados naturales.",
@@ -95,7 +129,7 @@ SERVICES = {
       steps: [["Valoración", "Se analiza la estructura del rostro y la zona a tratar."], ["Elección del producto", "Cada zona necesita una densidad diferente de ácido hialurónico."], ["Aplicación", "Con aguja o cánula, según la zona, para mayor seguridad."], ["Control", "Revisión del resultado una vez baja la inflamación."]],
       after: ["Pueden aparecer inflamación o morados leves los primeros días", "Evitar ejercicio intenso, sauna y sol directo 48 horas", "Dormir boca arriba la primera noche si se trató el rostro medio"],
       faq: [["¿El ácido hialurónico es seguro?", "Es una sustancia que el cuerpo ya produce y se reabsorbe con el tiempo. La valoración sirve para revisar tu caso y elegir el producto y la técnica adecuados."], ["¿Se puede retirar?", "El ácido hialurónico se puede disolver con una enzima si fuera necesario; la Dra. te explica cuándo se usa."]],
-      photo: "perfil-armonizacion-facial.jpg", photo_alt: "Perfil de una paciente con mentón y mandíbula definidos" },
+      photo: "perfil-labios-menton-1.jpg", photo_alt: "Perfil de una paciente antes y después de un tratamiento con ácido hialurónico" },
 
     { slug: "radiesse", name: "Radiesse", kind: "procedure",
       menu: "Bioestimulador de colágeno",
@@ -112,7 +146,7 @@ SERVICES = {
       steps: [["Valoración", "Se revisa la calidad de la piel y el grado de flacidez."], ["Plan", "Se define la dilución y las zonas a tratar."], ["Aplicación", "Con cánula, a través de pocos puntos de entrada."], ["Control", "Seguimiento para valorar la respuesta de tu piel."]],
       after: ["Seguir las indicaciones de masaje que te dé la Dra., si aplica", "Evitar calor intenso y ejercicio fuerte 48 horas", "La mejoría en firmeza se nota de forma progresiva"],
       faq: [["¿Radiesse es lo mismo que el ácido hialurónico?", "No. El ácido hialurónico repone volumen; Radiesse además estimula a tu piel para producir colágeno y mejorar la firmeza."], ["¿Cuándo se ven los resultados?", "Hay un efecto inicial de soporte y luego una mejoría progresiva en las semanas siguientes, a medida que la piel produce colágeno."]],
-      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel firme y luminosa de una paciente" },
+      photo: "consultorio-vitrinas.jpg", photo_alt: "Vitrinas del consultorio de la Dra. Laura con los productos que usa" },
 
     { slug: "hilos-tensores", name: "Hilos tensores", kind: "procedure",
       menu: "Efecto lifting sin cirugía",
@@ -129,7 +163,7 @@ SERVICES = {
       steps: [["Valoración", "Se define si los hilos son la mejor opción para tu caso."], ["Marcación", "Se trazan los vectores de tracción en el rostro."], ["Colocación", "Con anestesia local, a través de pocos puntos de entrada."], ["Control", "Revisión para ver la evolución y el asentamiento de los hilos."]],
       after: ["Evitar abrir mucho la boca y masajear el rostro las primeras semanas", "Dormir boca arriba los primeros días", "Es normal una sensación de tirantez que mejora sola"],
       faq: [["¿Los hilos se notan?", "No deberían notarse; se colocan bajo la piel. En los primeros días puede sentirse tirantez o pequeños pliegues que se asientan solos."], ["¿Cuánto dura el efecto?", "Depende del tipo de hilo y de tu piel. En la valoración te explican qué esperar en tu caso."]],
-      photo: "perfil-armonizacion-facial.jpg", photo_alt: "Perfil de una paciente con contorno facial definido" },
+      photo: "dra-laura-valoracion.jpg", photo_alt: "La Dra. Laura analizando el rostro de una paciente en la valoración" },
   ],
 
   "faciales" => [
@@ -148,7 +182,7 @@ SERVICES = {
       steps: [["Diagnóstico de piel", "Se revisa tu tipo de piel para elegir los productos."], ["Limpieza y exfoliación", "Se retiran maquillaje, grasa y células muertas."], ["Extracción", "Se limpian los poros y se retiran los puntos negros."], ["Mascarilla e hidratación", "Se calma la piel y se protege."]],
       after: ["Usar protector solar los días siguientes", "Evitar maquillaje pesado el mismo día", "No manipular la piel ni usar exfoliantes fuertes por unos días"],
       faq: [["¿Cada cuánto se recomienda?", "Depende de tu tipo de piel; la esteticista te dará una recomendación después de la primera sesión."], ["¿La piel queda roja?", "Puede quedar un poco sensible unas horas, sobre todo después de la extracción; luego se normaliza."]],
-      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel limpia y luminosa después de una limpieza facial" },
+      photo: "consultorio-sala.jpg", photo_alt: "Consultorio de la Dra. Laura en Bogotá, con productos para el cuidado de la piel" },
 
     { slug: "peeling", name: "Peeling", kind: "therapy",
       menu: "Manchas, textura y marcas",
@@ -165,7 +199,7 @@ SERVICES = {
       steps: [["Valoración de piel", "Se elige el tipo de peeling según tu piel y tu objetivo."], ["Preparación", "Limpieza y desengrase de la piel."], ["Aplicación", "Se aplica el peeling y se controla el tiempo de acción."], ["Neutralización y cuidado", "Se calma la piel y se aplica protección."]],
       after: ["Protector solar todos los días: es indispensable", "Puede haber descamación leve unos días; no arrancar la piel", "Evitar sol directo, piscina y exfoliantes durante la recuperación"],
       faq: [["¿Me voy a pelar mucho?", "Depende del tipo de peeling. Los superficiales casi no se notan; los más profundos producen una descamación que dura unos días."], ["¿Se puede hacer en cualquier época?", "Se recomienda cuidar mucho la exposición al sol. La esteticista te indicará el mejor momento según tu piel y tus planes."]],
-      photo: "resultado-armonizacion-natural.jpg", photo_alt: "Piel uniforme y luminosa de una paciente" },
+      photo: "consultorio-vitrinas.jpg", photo_alt: "Productos de cuidado de la piel en el consultorio de la Dra. Laura" },
   ],
 }
 
@@ -184,7 +218,7 @@ LASER = {
   steps: [["Valoración", "Se revisa tu tipo de piel y de vello."], ["Preparación", "La zona debe venir rasurada; nada de cera ni pinzas."], ["Sesión", "El láser se pasa por la zona; se siente como un leve calor o pinchazo."], ["Plan de sesiones", "Se programan las sesiones según el ciclo de crecimiento del vello."]],
   after: ["Evitar el sol y usar protector solar en la zona", "No usar cera ni pinzas entre sesiones; solo rasuradora", "Puede haber un leve enrojecimiento que pasa en horas"],
   faq: [["¿Cuántas sesiones necesito?", "Depende de tu piel, tu vello y la zona. Se necesitan varias sesiones espaciadas; en la valoración te dan un estimado."], ["¿Duele?", "Se siente como un pinchazo o calor rápido. La mayoría de personas lo tolera bien."], ["¿Sirve para todo tipo de piel?", "Se valora tu piel antes de empezar para ajustar el equipo de forma segura."]],
-  photo: "perfil-armonizacion-facial.jpg", photo_alt: "Piel suave en el consultorio de la Dra. Laura",
+  photo: "consultorio-ingreso.jpg", photo_alt: "Sala de espera del consultorio de la Dra. Laura en Bogotá",
 }
 
 FAQ_HOME = [
@@ -192,5 +226,5 @@ FAQ_HOME = [
   ["¿Necesito una valoración antes del procedimiento?", "Sí. En la valoración la Dra. revisa tu rostro, resuelve tus dudas y define contigo un plan a tu medida. Así se eligen el producto y la cantidad adecuados."],
   ["¿Los resultados se ven naturales?", "Esa es la idea de su trabajo: resaltar tu belleza natural. Tú decides el estilo y la Dra. te orienta para que el resultado vaya con tu rostro."],
   ["¿Quién hace los faciales y la depilación láser?", "Los faciales los realizan las esteticistas del equipo de la Dra. Laura. La depilación láser se hace con valoración previa de tu piel."],
-  ["¿Dónde están ubicados?", "En Bogotá. Escríbenos por WhatsApp y te enviamos la dirección y la ubicación."],
+  ["¿Dónde están ubicados?", "En Bogotá. Cuando agendes te enviamos por WhatsApp la dirección y la ubicación del consultorio."],
 ]

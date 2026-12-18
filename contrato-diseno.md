@@ -38,7 +38,8 @@ Sin sello de IA: ver skill web-sin-sello-ia. En concreto: sin etiquetas en mayú
 
 ## Capa legal dentro del diseño
 - Aviso de cookies: franja inferior sólida color --cocoa, texto crema, botones "Aceptar" y "Rechazar" del mismo tamaño (los dos en píldora con borde), enlace a la política. En celular queda encima de la barra de WhatsApp.
-- Formularios: la web no tiene formularios (todo va a WhatsApp). Si se agregan, casilla sin marcar con enlace a la política (plantilla 2).
+- Formulario de agenda (desde 2026-12-18): tarjeta crema sobre fondo arena; campos de 50 px con borde --blush-2 y foco dorado; momentos como píldoras (marcada = --cocoa); casilla de autorización sin marcar con enlace a la política (plantilla 2) y error en texto, no en color solamente. No guarda datos: arma el mensaje y abre WhatsApp.
+- Resultados: fotos de antes y después completas (nunca recortadas), en columnas; filtros en píldora con el número de casos.
 - Pie legal: línea inferior en el pie oscuro con nombre legal, NIT, dirección, teléfono, correo y enlaces "Política de tratamiento de datos" y "Configurar cookies".
 
 ## Estados

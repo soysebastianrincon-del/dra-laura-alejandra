@@ -92,4 +92,58 @@
     var wa = e.target.closest("[data-wa]");
     if (wa) track("click_whatsapp", { link_text: (wa.textContent || "").trim().slice(0, 60), page_path: location.pathname });
   });
+
+  // resultados: filtro por zona (sin JS se ven todos)
+  var filters = document.querySelector(".filters");
+  if (filters) {
+    var figs = document.querySelectorAll(".results--all .result");
+    var apply = function (cat) {
+      filters.querySelectorAll(".filter").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === cat)); });
+      figs.forEach(function (f) {
+        var ok = !cat || (" " + f.getAttribute("data-cat") + " ").indexOf(" " + cat + " ") > -1;
+        f.hidden = !ok; if (ok) f.classList.add("is-in");
+      });
+    };
+    filters.hidden = false;
+    filters.addEventListener("click", function (e) {
+      var b = e.target.closest(".filter"); if (!b) return;
+      var cat = b.getAttribute("data-filter"); apply(cat);
+      try { history.replaceState(null, "", cat ? "?ver=" + cat : location.pathname); } catch (err) {}
+    });
+    var ver = new URLSearchParams(location.search).get("ver");
+    if (ver && filters.querySelector('[data-filter="' + ver + '"]')) apply(ver);
+  }
+
+  // agenda: arma el mensaje y abre WhatsApp (no se guarda nada en la web)
+  var form = document.querySelector("[data-agenda]");
+  if (form) {
+    var sel = form.querySelector("select");
+    var t = new URLSearchParams(location.search).get("t");
+    if (t && sel.querySelector('option[value="' + t + '"]')) sel.value = t;
+    var err = form.querySelector(".agenda__err"), done = form.querySelector(".agenda__done"), box = form.querySelector('[name="autorizo"]');
+    box.addEventListener("change", function () { if (box.checked) err.hidden = true; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!box.checked) { err.hidden = false; box.focus(); return; }
+      var trat = sel.options[sel.selectedIndex].text;
+      var m = form.querySelector('[name="momento"]:checked');
+      var nombre = (form.querySelector('[name="nombre"]').value || "").trim();
+      var txt = "Hola, Dra. Laura" + (nombre ? ", soy " + nombre : "") + ". Quiero agendar una valoración.\n" +
+        "Tratamiento: " + trat + "\n" + "Me queda mejor: " + (m ? m.value : "Me da igual");
+      var phone = form.getAttribute("data-phone");
+      track("generate_lead", { method: "whatsapp", treatment: sel.value });
+      if (phone) { window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(txt), "_blank", "noopener"); return; }
+      // sin número: se copia el mensaje y se abre el chat de WhatsApp Business
+      var win = window.open(form.getAttribute("data-wa-url"), "_blank"); if (win) { try { win.opener = null; } catch (e3) {} }
+      var copied = false;
+      try { if (navigator.clipboard) { navigator.clipboard.writeText(txt); copied = true; } } catch (err2) {}
+      done.innerHTML = "";
+      var p = document.createElement("p"); p.style.margin = "0"; p.style.fontWeight = "600";
+      p.textContent = copied ? "Copiamos tu mensaje. En WhatsApp, pégalo en el chat y envíalo:" : "Copia este mensaje y envíalo en el chat de WhatsApp:";
+      var pre = document.createElement("pre"); pre.textContent = txt;
+      done.appendChild(p); done.appendChild(pre);
+      if (!win) { var a = document.createElement("a"); a.href = form.getAttribute("data-wa-url"); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir WhatsApp"; a.className = "link"; done.appendChild(a); }
+      done.hidden = false;
+    });
+  }
 })();

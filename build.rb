@@ -10,6 +10,8 @@ require "json"
 require "fileutils"
 require_relative "contenido"
 require_relative "contenido-extra"
+require_relative "imagenes"
+require "erb"
 
 # Suma las preguntas extra de contenido-extra.rb a cada servicio y al inicio
 (SERVICES.values.flatten + [LASER]).each { |s| x = EXTRA[s[:slug]]; s[:faq] = s[:faq] + x[:faq2] if x && x[:faq2] }
@@ -27,6 +29,7 @@ HOY = Time.now.strftime("%Y-%m-%d")
 NAME = "Dra. Laura Alejandra Pérez"
 SHORT = "Dra. Laura"
 WA_URL = "https://wa.me/message/P34D3NBKRQO6B1" # enlace de WhatsApp Business de su Instagram
+WA_PHONE = nil # PENDIENTE: número de WhatsApp con indicativo, sin + ni espacios (ej. "573001234567"). Con él, la agenda abre WhatsApp con el mensaje ya escrito.
 IG = "https://www.instagram.com/dra.lauralejandramr/"
 IG_TXT = "@dra.lauralejandramr"
 CITY = "Bogotá"
@@ -57,8 +60,19 @@ def h(s)
   s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
 end
 
-def wa_btn(label = "Agendar por WhatsApp", cls = "btn btn--primary")
-  %(<a class="#{cls}" href="#{WA_URL}" target="_blank" rel="noopener" data-wa>#{WA_ICON}<span>#{label}</span></a>)
+def wa_href(text = nil)
+  return WA_URL unless WA_PHONE
+  text ? "https://wa.me/#{WA_PHONE}?text=#{ERB::Util.url_encode(text)}" : "https://wa.me/#{WA_PHONE}"
+end
+
+def wa_btn(label = "Agendar por WhatsApp", cls = "btn btn--primary", text = nil)
+  %(<a class="#{cls}" href="#{wa_href(text)}" target="_blank" rel="noopener" data-wa>#{WA_ICON}<span>#{label}</span></a>)
+end
+
+# botón que lleva a la agenda de la página de contacto (con el tratamiento ya elegido)
+def agenda_btn(rel, label = "Agendar valoración", cls = "btn btn--primary", slug = nil)
+  q = slug ? "?t=#{slug}" : ""
+  %(<a class="#{cls}" href="#{rel}contacto/#{q}#agenda">#{label}</a>)
 end
 
 def provisional(txt = "PROVISIONAL: texto general, por validar con la Dra. Laura")
@@ -80,24 +94,119 @@ IMG_SIZE = Hash.new([640, 640]).merge(
 )
 
 def photo(rel, file, alt, extra = "")
-  w, hh = IMG_SIZE[file]
+  w, hh = IMG_REAL[file] || IMG_SIZE[file]
   img(rel, file, alt, w, hh, extra)
 end
 
+# Antes y después que envió la Dra. (carpetas de Drive "Labios" y "Mentón, Rino", 2026-12-09).
+# Categorías para los filtros: labios, nariz, menton.
 RESULTS = [
-  ["antes-despues-labios-1.jpg", "Relleno de labios con ácido hialurónico: antes (arriba) y después (abajo)"],
-  ["antes-despues-labios-2.jpg", "Relleno de labios: recién aplicado y antes (en el círculo)"],
-  ["antes-despues-labios-3.jpg", "Relleno de labios: después y antes (en el círculo)"],
-  ["antes-despues-labios-4.jpg", "Relleno de labios: antes (en el círculo) y después"],
-  ["antes-despues-labios-5.jpg", "Relleno de labios con más volumen: después y antes (en el círculo)"],
-  ["relleno-labios-volumen.jpg", "Relleno de labios con volumen, recién aplicado"],
+  ["rino-labios-menton-1.jpg", "Rinomodelación, labios y mentón: antes (izquierda) y después (derecha)", %w[nariz labios menton]],
+  ["labios-efecto-natural.jpg", "Labios con efecto natural: antes (arriba) y después (abajo)", %w[labios]],
+  ["proyeccion-menton-1.jpg", "Proyección de mentón para perfilar el rostro: antes (arriba) y después (abajo)", %w[menton]],
+  ["rinomodelacion-menton.jpg", "Rinomodelación y proyección de mentón con 1 ml: antes (arriba) y después (abajo)", %w[nariz menton]],
+  ["labios-protagonistas.jpg", "Labios con más protagonismo sin perder naturalidad: antes (arriba) y después (abajo)", %w[labios]],
+  ["rino-labios-1.jpg", "Rinomodelación y labios para un perfil más definido: antes (arriba) y después (abajo)", %w[nariz labios]],
+  ["rinomodelacion-1.jpg", "Rinomodelación: perfil de la nariz antes (izquierda) y después (derecha)", %w[nariz]],
+  ["labios-volumen-1.jpg", "Relleno de labios: antes (arriba) y recién aplicado (abajo)", %w[labios]],
+  ["rino-labios-2.jpg", "Labios y rinomodelación: antes (arriba) y después (abajo)", %w[nariz labios]],
+  ["labios-forma-natural.jpg", "Relleno que conserva la forma natural del labio: antes (arriba) y recién aplicado (abajo)", %w[labios]],
+  ["perfil-nariz-1.jpg", "Perfil de nariz y mentón: antes (izquierda) y después (derecha)", %w[nariz menton]],
+  ["labios-volumen-2.jpg", "Relleno de labios: antes (arriba) y recién aplicado (abajo)", %w[labios]],
+  ["menton-perfil-aplicaciones.jpg", "Perfil antes, después de la primera aplicación y después de la segunda", %w[menton]],
+  ["perfil-nariz-menton-1.jpg", "Perfil de nariz y mentón: antes (izquierda) y después (derecha)", %w[nariz menton]],
+  ["labios-antes-despues-2.jpg", "Relleno de labios: después y, en el círculo, antes", %w[labios]],
+  ["perfil-nariz-2.jpg", "Perfil de nariz y mentón: antes (izquierda) y después (derecha)", %w[nariz menton]],
+  ["labios-antes-despues-1.jpg", "Relleno de labios: recién aplicado y, en el círculo, antes", %w[labios]],
+  ["perfil-nariz-3.jpg", "Perfil de nariz y mentón: antes (izquierda) y después (derecha)", %w[nariz menton]],
+  ["perfil-labios-menton-1.jpg", "Perfil antes (izquierda) y después (derecha)", %w[labios menton]],
+  ["perfil-nariz-4.jpg", "Perfil de nariz y mentón: antes (izquierda) y después (derecha)", %w[nariz menton]],
+  ["labios-inflamacion.jpg", "Labios recién aplicados, con la inflamación normal de los primeros días", %w[labios]],
 ]
+RESULT_FILES = RESULTS.map(&:first)
+RES_CATS = [["labios", "Labios"], ["nariz", "Nariz"], ["menton", "Mentón y perfil"]]
+SERVICE_RESULT_CAT = { "relleno-de-labios" => "labios", "rinomodelacion" => "nariz", "proyeccion-de-menton" => "menton", "acido-hialuronico" => "menton", "full-face" => "nariz" }
 
-def result_fig(rel, file, cap)
-  %(<figure class="result reveal">#{photo(rel, file, cap)}<figcaption>#{h(cap)}</figcaption></figure>)
+def result_fig(rel, file, cap, cats = [])
+  %(<figure class="result reveal" data-cat="#{cats.join(' ')}">#{photo(rel, file, cap)}<figcaption>#{h(cap)}</figcaption></figure>)
 end
 
-RESULT_NOTE = "Pacientes de la Dra. Laura, publicadas en su Instagram. Las fotos recién aplicadas incluyen la inflamación de los primeros días. Los resultados varían en cada persona."
+def results_grid(rel, list, cls = "")
+  %(<div class="results #{cls}">#{list.map { |f, c, k| result_fig(rel, f, c, k || []) }.join}</div>)
+end
+
+RESULT_NOTE = "Pacientes de la Dra. Laura. Las fotos recién aplicadas incluyen la inflamación normal de los primeros días. Los resultados varían en cada persona."
+
+# ---------------------------------------------------------------- consultorio
+CONSULTORIO = [
+  ["consultorio-recepcion.jpg", "Recepción del consultorio de la Dra. Laura Alejandra Pérez en Bogotá, con su logo"],
+  ["dra-laura-valoracion-2.jpg", "La Dra. Laura conversando con una paciente durante la valoración"],
+  ["consultorio-vitrinas.jpg", "Vitrinas con los productos que usa la Dra. Laura"],
+  ["consultorio-ingreso.jpg", "Sala de espera del consultorio"],
+]
+
+def gallery_html(rel)
+  %(<div class="gallery reveal">#{CONSULTORIO.map { |f, a| %(<figure>#{photo(rel, f, a)}</figure>) }.join}</div>)
+end
+
+# ---------------------------------------------------------------- agenda (arma el mensaje y abre WhatsApp; no guarda nada)
+def agenda_options
+  groups = CATEGORIES.map { |c|
+    %(<optgroup label="#{h(c[:name])}">#{SERVICES[c[:slug]].map { |s| %(<option value="#{s[:slug]}">#{h(s[:name])}</option>) }.join}</optgroup>)
+  }.join
+  %(<option value="valoracion">Valoración general: aún no sé qué necesito</option>#{groups}<option value="depilacion-laser">Depilación láser</option>)
+end
+
+def agenda_html(rel)
+  times = ["Entre semana, en la mañana", "Entre semana, en la tarde", "Sábado", "Me da igual"]
+  <<~HTML
+    <section class="section section--blush" id="agenda">
+      <div class="wrap agenda">
+        <div class="agenda__intro reveal">
+          <h2>Agenda tu valoración</h2>
+          <p>Elige el tratamiento y el momento que te queda mejor. Armamos el mensaje por ti y lo envías por WhatsApp; el equipo te confirma el día y la hora.</p>
+          #{checks(["Toda cita empieza con una valoración con la Dra. Laura", "Te respondemos por WhatsApp en el horario de atención", "Al confirmar te enviamos la dirección del consultorio en #{CITY}"])}
+        </div>
+        <form class="agenda__form reveal" data-agenda data-phone="#{WA_PHONE}" data-wa-url="#{WA_URL}" novalidate>
+          <div class="field">
+            <label for="ag-trat">¿Qué tratamiento te interesa?</label>
+            <select id="ag-trat" name="tratamiento">#{agenda_options}</select>
+          </div>
+          <fieldset class="field">
+            <legend>¿Cuándo te queda mejor?</legend>
+            <div class="chips">#{times.each_with_index.map { |t, i| %(<label class="chip"><input type="radio" name="momento" value="#{h(t)}"#{i == 3 ? ' checked' : ''}><span>#{h(t)}</span></label>) }.join}</div>
+          </fieldset>
+          <div class="field">
+            <label for="ag-nombre">Tu nombre <span class="opt">(opcional)</span></label>
+            <input id="ag-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60">
+          </div>
+          <label class="consent"><input type="checkbox" name="autorizo" required><span>Autorizo a la Dra. Laura Alejandra Pérez a tratar mis datos personales para gestionar mi cita, según su <a href="#{rel}politica-de-datos/">Política de tratamiento de datos</a>.</span></label>
+          <p class="agenda__err" role="alert" hidden>Para enviar, acepta el tratamiento de tus datos.</p>
+          <button class="btn btn--primary btn--block" type="submit">#{WA_ICON}<span>Enviar por WhatsApp</span></button>
+          <div class="agenda__done" aria-live="polite" hidden></div>
+          <p class="small">Esta página no guarda tus datos: el mensaje sale desde tu propio WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+  HTML
+end
+
+# ---------------------------------------------------------------- qué quieres mejorar (inicio)
+CONCERNS = [
+  ["Labios con más volumen o mejor forma", "armonizacion-facial/relleno-de-labios/"],
+  ["La curva de la nariz o la punta caída", "armonizacion-facial/rinomodelacion/"],
+  ["Un mentón y un perfil más definidos", "armonizacion-facial/proyeccion-de-menton/"],
+  ["Líneas de expresión en la frente y la mirada", "armonizacion-facial/toxina-botulinica/"],
+  ["Ojeras, pómulos o mandíbula", "armonizacion-facial/acido-hialuronico/"],
+  ["Flacidez y pérdida de firmeza", "armonizacion-facial/radiesse/"],
+  ["Un cambio armónico de todo el rostro", "armonizacion-facial/full-face/"],
+  ["Piel opaca, poros o manchas", "faciales/"],
+  ["Vello que quieres eliminar", "depilacion-laser/"],
+]
+
+def concerns_html(rel)
+  %(<ul class="concerns reveal">#{CONCERNS.map { |t, u| %(<li><a href="#{rel}#{u}"><span class="concerns__q">#{h(t)}</span><span class="concerns__a">#{h(page_name(u))}</span>#{ARROW}</a></li>) }.join}</ul>)
+end
 
 def faq_html(items)
   items.map { |q, a| %(<details class="faq__item"><summary>#{h(q)}<span class="faq__icon" aria-hidden="true"></span></summary><p>#{h(a)}</p></details>) }.join("\n")
@@ -117,7 +226,8 @@ def rows(rel, cat_slug)
   }.join("\n")
 end
 
-def cta_band(title = "Agenda tu valoración", text = "Escríbenos por WhatsApp, cuéntanos qué te gustaría mejorar y coordinamos tu cita en Bogotá.")
+REL_NOW = [""]
+def cta_band(title = "Agenda tu valoración", text = "Elige el tratamiento y el momento que te queda mejor, o escríbenos directo por WhatsApp. Te confirmamos tu cita en Bogotá.")
   <<~HTML
     <section class="cta">
       <div class="wrap cta__inner">
@@ -126,7 +236,7 @@ def cta_band(title = "Agenda tu valoración", text = "Escríbenos por WhatsApp, 
           <p>#{text}</p>
         </div>
         <div class="cta__side">
-          #{wa_btn("Escribir por WhatsApp", "btn btn--light")}
+          <div class="cta__btns">#{agenda_btn(REL_NOW[0], "Agendar cita", "btn btn--light")}#{wa_btn("WhatsApp", "btn btn--outline-light")}</div>
           <p class="cta__meta">Consultorio en #{CITY} · #{dato(:horario, "horario")}</p>
         </div>
       </div>
@@ -139,8 +249,9 @@ def crumbs_html(rel, crumbs)
   %(<nav class="crumbs" aria-label="Ruta"><a href="#{rel.empty? ? './' : rel}">Inicio</a>#{parts}</nav>)
 end
 
-def page_head(rel, title, lead, crumbs, media = nil)
-  media_html = media ? %(<figure class="phead__media">#{photo(rel, media[0], media[1], 'fetchpriority="high"')}</figure>) : ""
+def page_head(rel, title, lead, crumbs, media = nil, slug = nil)
+  ba = media && RESULT_FILES.include?(media[0])
+  media_html = media ? %(<figure class="phead__media#{ba ? ' phead__media--ba' : ''}">#{photo(rel, media[0], media[1], 'fetchpriority="high"')}#{ba ? '<figcaption>Paciente de la Dra. Laura</figcaption>' : ''}</figure>) : ""
   <<~HTML
     <section class="phead#{media ? ' phead--media' : ''}">
       <div class="wrap phead__inner">
@@ -148,7 +259,7 @@ def page_head(rel, title, lead, crumbs, media = nil)
           #{crumbs_html(rel, crumbs)}
           <h1>#{h(title)}</h1>
           <p class="lead">#{h(lead)}</p>
-          <div class="phead__actions">#{wa_btn("Agendar valoración")}</div>
+          <div class="phead__actions">#{agenda_btn(rel, "Agendar valoración", "btn btn--primary", slug)}#{wa_btn("WhatsApp", "btn btn--ghost")}</div>
         </div>
         #{media_html}
       </div>
@@ -170,8 +281,8 @@ def business_ld
     "@context" => "https://schema.org", "@type" => ["MedicalBusiness", "HealthAndBeautyBusiness"],
     "@id" => "#{SITE}/#negocio",
     "name" => NAME, "alternateName" => "Dra. Laura · Armonización facial",
-    "description" => "Armonización facial y medicina estética en Bogotá: toxina botulínica, relleno de labios, ácido hialurónico, Radiesse, hilos tensores, faciales y depilación láser.",
-    "url" => "#{SITE}/", "image" => "#{SITE}/assets/img/og-dra-laura.jpg", "logo" => "#{SITE}/assets/img/logo-dra-laura.jpg",
+    "description" => "Armonización facial y medicina estética en Bogotá: relleno de labios, rinomodelación, proyección de mentón, toxina botulínica, ácido hialurónico, Radiesse, hilos tensores, faciales y depilación láser.",
+    "url" => "#{SITE}/", "image" => ["#{SITE}/assets/img/og-dra-laura.jpg", "#{SITE}/assets/img/consultorio-recepcion.jpg"], "logo" => "#{SITE}/assets/img/logo-dra-laura.jpg",
     "areaServed" => { "@type" => "City", "name" => "Bogotá" },
     "address" => { "@type" => "PostalAddress", "addressLocality" => "Bogotá", "addressRegion" => "Bogotá D.C.", "addressCountry" => "CO" },
     "sameAs" => [IG],
@@ -252,6 +363,7 @@ end
 def layout(path, title, desc, body_lambda, opts = {})
   rel = "../" * path.count("/")
   home = rel.empty? ? "./" : rel
+  REL_NOW[0] = rel
   body = body_lambda.call(rel)
   robots = INDEXAR && !opts[:noindex] ? "index, follow, max-image-preview:large" : "noindex, follow"
   canonical = opts[:noindex] ? "" : %(<link rel="canonical" href="#{SITE}/#{path}">)
@@ -293,7 +405,7 @@ def layout(path, title, desc, body_lambda, opts = {})
       <div class="wrap top__inner">
         #{wordmark(rel, home)}
         <nav class="nav" id="menu" aria-label="Principal">#{nav_html(rel, path)}</nav>
-        #{wa_btn("Agendar", "btn btn--primary btn--sm top__cta")}
+        #{agenda_btn(rel, "Agendar cita", "btn btn--primary btn--sm top__cta")}
         <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
       </div>
     </header>
@@ -340,7 +452,7 @@ def layout(path, title, desc, body_lambda, opts = {})
       </div>
     </footer>
     <a class="wa-float" href="#{WA_URL}" target="_blank" rel="noopener" data-wa aria-label="Escribir por WhatsApp">#{WA_ICON}</a>
-    <a class="wa-bar" href="#{WA_URL}" target="_blank" rel="noopener" data-wa>#{WA_ICON}<span>Agendar por WhatsApp</span></a>
+    <div class="wa-bar">#{agenda_btn(rel, "Agendar cita", "wa-bar__main")}<a class="wa-bar__wa" href="#{WA_URL}" target="_blank" rel="noopener" data-wa aria-label="Escribir por WhatsApp">#{WA_ICON}</a></div>
     <div class="cookies" role="region" aria-label="Aviso de cookies" hidden>
       <p>Usamos cookies para que el sitio funcione y, si aceptas, para medir las visitas con Google Analytics. Más información en nuestra <a href="#{rel}politica-de-datos/">Política de tratamiento de datos</a>.</p>
       <div class="cookies__btns"><button type="button" class="btn btn--cookie" data-cookies="accept">Aceptar</button><button type="button" class="btn btn--cookie" data-cookies="reject">Rechazar</button></div>
@@ -358,43 +470,89 @@ PAGE_LD[""] << { "@context" => "https://schema.org", "@type" => "WebSite", "name
                  "inLanguage" => "es-CO", "publisher" => { "@id" => "#{SITE}/#negocio" } } << faq_ld(FAQ_HOME)
 PAGES[""] = {
   title: "Armonización facial en Bogotá | Dra. Laura Alejandra Pérez",
-  desc: "Dra. Laura Alejandra Pérez, máster en armonización orofacial en Bogotá: bótox, relleno de labios, ácido hialurónico, Radiesse, faciales y depilación láser.",
+  desc: "Dra. Laura Alejandra Pérez, máster en armonización orofacial en Bogotá: relleno de labios, rinomodelación, mentón y bótox. Mira resultados y agenda.",
   body: lambda { |rel| <<~HTML },
     <section class="hero">
       <div class="wrap hero__inner">
         <div class="hero__copy">
           <h1>Armonización facial en Bogotá que resalta tu belleza natural</h1>
-          <p class="hero__lead">Soy la Dra. Laura Alejandra Pérez, máster en armonización orofacial. Trabajo con toxina botulínica, ácido hialurónico y bioestimuladores para que tu rostro se vea descansado y proporcionado, sin dejar de ser tú.</p>
+          <p class="hero__lead">Soy la Dra. Laura Alejandra Pérez, máster en armonización orofacial. Labios, nariz, mentón y líneas de expresión con resultados naturales, siempre después de escucharte en una valoración.</p>
           <div class="hero__actions">
-            #{wa_btn("Agendar valoración")}
-            <a class="btn btn--ghost" href="#{rel}armonizacion-facial/">Ver tratamientos #{ARROW}</a>
+            #{agenda_btn(rel, "Agendar valoración")}
+            <a class="btn btn--ghost" href="#{rel}resultados/">Ver resultados #{ARROW}</a>
           </div>
-          <p class="hero__facts">Formación en Colombia, Brasil y España · Faciales con esteticistas · Depilación láser</p>
+          <p class="hero__facts">Formación en Colombia, Brasil y España · Consultorio propio en #{CITY} · Faciales y depilación láser</p>
         </div>
         <figure class="hero__media">
-          #{photo(rel, "resultado-armonizacion-natural.jpg", "Paciente de la Dra. Laura con un resultado de armonización facial natural", 'fetchpriority="high"')}
-          <figcaption>Paciente de la Dra. Laura</figcaption>
+          #{photo(rel, "dra-laura-valoracion-2.jpg", "La Dra. Laura Alejandra Pérez en una valoración con una paciente en su consultorio de Bogotá", 'fetchpriority="high"')}
+          <figcaption>Valoración en el consultorio</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sechead reveal">
+          <h2>¿Qué te gustaría mejorar?</h2>
+          <p>Empieza por lo que te preocupa y te mostramos el tratamiento que suele ayudar. El plan final se define en la valoración.</p>
+        </div>
+        #{concerns_html(rel)}
+      </div>
+    </section>
+
+    <section class="section section--blush">
+      <div class="wrap">
+        <div class="sechead sechead--row reveal">
+          <div>
+            <h2>Resultados de pacientes</h2>
+            <p>Labios, nariz y mentón con ácido hialurónico: cambios que se notan sin dejar de verte tú.</p>
+          </div>
+          <a class="link" href="#{rel}resultados/">Ver los #{RESULTS.size} resultados #{ARROW}</a>
+        </div>
+        #{results_grid(rel, RESULTS.first(6), "results--home")}
+        <p class="note">#{RESULT_NOTE}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <figure class="split__media reveal">
+          #{photo(rel, "dra-laura-valoracion.jpg", "La Dra. Laura Alejandra Pérez tomando notas durante la valoración de una paciente")}
+          <figcaption>Cada plan empieza escuchándote</figcaption>
+        </figure>
+        <div class="split__text reveal">
+          <h2>Conoce a la Dra. Laura</h2>
+          <p>La Dra. Laura Alejandra Pérez es máster en armonización orofacial de la Universidad Europea Miguel de Cervantes (GEH) y se ha formado en Colombia, Brasil y España.</p>
+          <p>Su forma de trabajar parte de una idea simple: resaltar lo que ya es bonito en tu rostro. Por eso escucha lo que buscas, te explica qué se puede lograr y qué no, y diseña contigo un plan a tu medida.</p>
+          <a class="link" href="#{rel}dra-laura/">Su formación y su consultorio #{ARROW}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sechead sechead--row reveal">
+          <div>
+            <h2>Tu consultorio en Bogotá</h2>
+            <p>Un espacio tranquilo y cuidado, donde te atienden con calma desde que llegas.</p>
+          </div>
+          <a class="link" href="#{rel}contacto/">Cómo llegar y agendar #{ARROW}</a>
+        </div>
+        #{gallery_html(rel)}
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="sechead sechead--row reveal">
-          <div>
-            <h2>Armonización facial</h2>
-            <p>Procedimientos de medicina estética realizados por la Dra. Laura, siempre después de una valoración.</p>
-          </div>
-          <a class="link" href="#{rel}armonizacion-facial/">Cómo trabaja la Dra. #{ARROW}</a>
-        </div>
-        <ul class="rows reveal">
-          #{rows(rel, "armonizacion-facial")}
-        </ul>
+        <div class="sechead reveal"><h2>Cómo es tu primera cita</h2></div>
+        #{steps_html([["Agenda", "Elige el tratamiento y el momento que te sirve, y envíanos el mensaje por WhatsApp."], ["Valoración", "La Dra. analiza tu rostro, escucha lo que buscas y resuelve tus dudas."], ["Tu plan", "Te propone qué hacer, con qué producto y en qué orden, con el valor claro."], ["Procedimiento y control", "Se realiza el tratamiento y se revisa el resultado en un control."]])}
       </div>
     </section>
 
-    <section class="section section--blush">
-      <div class="wrap duo">
+    #{agenda_html(rel)}
+
+    <section class="section section--tight">
+      <div class="wrap duo duo--plain">
         <a class="duo__item reveal" href="#{rel}faciales/">
           <h2>Faciales</h2>
           <p>Limpieza facial profunda y peeling con las esteticistas del equipo, para una piel limpia, uniforme y luminosa.</p>
@@ -408,41 +566,10 @@ PAGES[""] = {
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="sechead sechead--row reveal">
-          <div>
-            <h2>Resultados de pacientes</h2>
-            <p>Labios con ácido hialurónico, del cambio sutil a más volumen.</p>
-          </div>
-          <a class="link" href="#{rel}resultados/">Ver más resultados #{ARROW}</a>
-        </div>
-        <div class="results results--home">
-          #{RESULTS.first(3).map { |f, c| result_fig(rel, f, c) }.join}
-        </div>
-        <p class="note">#{RESULT_NOTE}</p>
-      </div>
-    </section>
-
     <section class="section section--blush">
-      <div class="wrap split">
-        <figure class="split__media reveal">
-          #{photo(rel, "dra-laura-graduacion-facop.jpg", "La Dra. Laura Alejandra Pérez en su grado en FACOP, Brasil")}
-          <figcaption>Grado de su formación en Brasil</figcaption>
-        </figure>
-        <div class="split__text reveal">
-          <h2>Conoce a la Dra. Laura</h2>
-          <p>La Dra. Laura Alejandra Pérez es máster en armonización orofacial de la Universidad Europea Miguel de Cervantes (GEH) y se ha formado en Colombia, Brasil y España.</p>
-          <p>Su forma de trabajar parte de una idea simple: resaltar lo que ya es bonito en tu rostro. Por eso escucha lo que buscas, te explica qué se puede lograr y qué no, y diseña contigo un plan a tu medida.</p>
-          <a class="link" href="#{rel}dra-laura/">Su formación y su consultorio #{ARROW}</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="sechead reveal"><h2>Cómo es tu primera cita</h2></div>
-        #{steps_html([["Escríbenos por WhatsApp", "Cuéntanos qué te gustaría mejorar y coordinamos la fecha."], ["Valoración", "La Dra. analiza tu rostro, escucha lo que buscas y resuelve tus dudas."], ["Tu plan", "Te propone qué hacer, con qué producto y en qué orden."], ["Procedimiento y control", "Se realiza el tratamiento y se revisa el resultado en un control."]])}
+      <div class="wrap faq">
+        <div class="sechead reveal"><h2>Preguntas frecuentes</h2></div>
+        <div class="faq__list reveal">#{faq_html(FAQ_HOME)}</div>
       </div>
     </section>
 
@@ -459,13 +586,6 @@ PAGES[""] = {
       </div>
     </section>
 
-    <section class="section section--blush">
-      <div class="wrap faq">
-        <div class="sechead reveal"><h2>Preguntas frecuentes</h2></div>
-        <div class="faq__list reveal">#{faq_html(FAQ_HOME)}</div>
-      </div>
-    </section>
-
     #{cta_band}
   HTML
 }
@@ -476,7 +596,7 @@ CATEGORIES.each do |c|
   PAGES[path] = {
     title: c[:title], desc: c[:desc],
     body: lambda { |rel| <<~HTML },
-      #{page_head(rel, c[:h1], c[:lead], [[nil, c[:name]]], [c[:photo], c[:photo_alt]])}
+      #{page_head(rel, c[:h1], c[:lead], [[nil, c[:name]]], [c[:photo], c[:photo_alt]], nil)}
       <section class="section">
         <div class="wrap narrow reveal">
           <p class="big">#{h(c[:intro])}</p>
@@ -491,7 +611,7 @@ CATEGORIES.each do |c|
       </section>
       #{compare_table(rel, c[:slug])}
       #{prep_section}
-      #{c[:slug] == "armonizacion-facial" ? %(<section class="section section--blush"><div class="wrap"><div class="sechead sechead--row reveal"><div><h2>Resultados</h2></div><a class="link" href="#{rel}resultados/">Ver todos #{ARROW}</a></div><div class="results results--home">#{RESULTS[1, 3].map { |f, cap| result_fig(rel, f, cap) }.join}</div><p class="note">#{RESULT_NOTE}</p></div></section>) : ""}
+      #{c[:slug] == "armonizacion-facial" ? %(<section class="section section--blush"><div class="wrap"><div class="sechead sechead--row reveal"><div><h2>Resultados de pacientes</h2></div><a class="link" href="#{rel}resultados/">Ver todos #{ARROW}</a></div>#{results_grid(rel, RESULTS.first(6), "results--home")}<p class="note">#{RESULT_NOTE}</p></div></section>) : ""}
       #{cta_band}
     HTML
   }
@@ -509,7 +629,7 @@ WHAT_TITLES = {
 # ---------------------------------------------------------------- bloques de contenido ampliado
 # nombre y descripción corta de cualquier página interna (para enlaces relacionados)
 def page_name(p)
-  fixed = { "resultados/" => "Resultados de pacientes", "contacto/" => "Contacto y citas",
+  fixed = { "resultados/" => "Resultados de pacientes", "contacto/" => "Agenda tu cita",
             "depilacion-laser/" => "Depilación láser", "faciales/" => "Faciales: limpieza y peeling" }
   return fixed[p] if fixed[p]
   g = GUIDES.find { |x| "guias/#{x[:slug]}/" == p }
@@ -519,7 +639,7 @@ def page_name(p)
 end
 
 def page_desc(p)
-  fixed = { "resultados/" => "Antes y después de pacientes de la Dra. Laura.", "contacto/" => "Agenda tu valoración por WhatsApp.",
+  fixed = { "resultados/" => "Antes y después de labios, nariz y mentón de pacientes de la Dra. Laura.", "contacto/" => "Elige el tratamiento y agenda tu valoración por WhatsApp.",
             "depilacion-laser/" => LASER[:lead], "faciales/" => "Limpieza facial profunda y peeling con las esteticistas del equipo." }
   return fixed[p] if fixed[p]
   g = GUIDES.find { |x| "guias/#{x[:slug]}/" == p }
@@ -610,11 +730,27 @@ def safety_section(rel, x)
   HTML
 end
 
+def service_results(rel, s)
+  cat = SERVICE_RESULT_CAT[s[:slug]]
+  return "" unless cat
+  list = RESULTS.select { |r| r[2].include?(cat) && r[0] != s[:photo] }.first(3)
+  return "" if list.empty?
+  <<~HTML
+    <section class="section section--blush">
+      <div class="wrap">
+        <div class="sechead sechead--row reveal"><div><h2>Resultados de pacientes</h2><p>Casos reales de la Dra. Laura.</p></div><a class="link" href="#{rel}resultados/?ver=#{cat}">Ver más #{ARROW}</a></div>
+        #{results_grid(rel, list, "results--home")}
+        <p class="note">#{RESULT_NOTE}</p>
+      </div>
+    </section>
+  HTML
+end
+
 def service_body(rel, s, crumbs, extra = "")
   x = EXTRA[s[:slug]]
   facts = x ? %(<h3 class="h3-gap">La cita en resumen</h3>#{facts_table(x[:facts])}) : ""
   <<~HTML
-    #{page_head(rel, s[:h1], s[:lead], crumbs, [s[:photo], s[:photo_alt]])}
+    #{page_head(rel, s[:h1], s[:lead], crumbs, [s[:photo], s[:photo_alt]], s[:slug])}
     <section class="section">
       <div class="wrap split split--top">
         <div class="split__text reveal">
@@ -626,11 +762,13 @@ def service_body(rel, s, crumbs, extra = "")
         <aside class="aside reveal">
           <h3>Puede ser para ti si</h3>
           #{checks(s[:for])}
-          #{wa_btn("Preguntar por WhatsApp", "btn btn--primary btn--block")}
+          #{agenda_btn(rel, "Agendar valoración", "btn btn--primary btn--block", s[:slug])}
+          #{wa_btn("Preguntar por WhatsApp", "btn btn--ghost btn--block", "Hola, quiero información sobre #{s[:name].sub(/ \(.*\)/, '').downcase.sub('radiesse', 'Radiesse')}")}
         </aside>
       </div>
     </section>
     #{zones_section(x)}
+    #{service_results(rel, s)}
     #{extra}
     <section class="section section--blush">
       <div class="wrap">
@@ -677,7 +815,7 @@ PAGES["depilacion-laser/"] = {
 
 # ---------------------------------------------------------------- guías
 PAGES["guias/"] = {
-  title: "Guías de armonización facial y cuidado de la piel | Dra. Laura",
+  title: "Guías de armonización facial y cuidado de la piel",
   desc: "Guías de la Dra. Laura Alejandra Pérez en Bogotá: diferencias entre bótox y ácido hialurónico, cuánto dura cada relleno y cuidados después del tratamiento.",
   body: lambda { |rel| <<~HTML },
     #{page_head(rel, "Guías para resolver tus dudas", "Lo que más nos preguntan antes y después de un tratamiento, explicado de forma sencilla.", [[nil, "Guías"]])}
@@ -727,31 +865,31 @@ end
 
 # ---------------------------------------------------------------- resultados
 PAGES["resultados/"] = {
-  title: "Resultados de armonización facial en Bogotá | Dra. Laura",
-  desc: "Antes y después de pacientes de la Dra. Laura Alejandra Pérez en Bogotá: relleno de labios con ácido hialurónico y armonización facial con resultados naturales.",
+  title: "Antes y después de labios, nariz y mentón | Dra. Laura",
+  desc: "Antes y después de pacientes de la Dra. Laura Alejandra Pérez en Bogotá: relleno de labios, rinomodelación y proyección de mentón con ácido hialurónico.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Resultados de pacientes", "Antes y después de relleno de labios y armonización facial. Del cambio sutil a más volumen, según lo que cada paciente buscaba.", [[nil, "Resultados"]])}
+    #{page_head(rel, "Resultados: antes y después", "Casos reales de pacientes de la Dra. Laura en labios, nariz y mentón. Del cambio sutil a más volumen, según lo que cada paciente buscaba.", [[nil, "Resultados"]])}
     <section class="section section--tight">
       <div class="wrap">
-        <div class="results">
-          #{RESULTS.map { |f, c| result_fig(rel, f, c) }.join}
-          #{result_fig(rel, "resultado-labios-acido-hialuronico.jpg", "Labios hidratados con ácido hialurónico, resultado natural")}
-          #{result_fig(rel, "perfil-armonizacion-facial.jpg", "Perfil armónico después de su tratamiento")}
+        <div class="filters" role="group" aria-label="Filtrar resultados por zona" hidden>
+          <button type="button" class="filter" aria-pressed="true" data-filter="">Todos <span>#{RESULTS.size}</span></button>
+          #{RES_CATS.map { |k, l| %(<button type="button" class="filter" aria-pressed="false" data-filter="#{k}">#{l} <span>#{RESULTS.count { |r| r[2].include?(k) }}</span></button>) }.join}
         </div>
+        #{results_grid(rel, RESULTS, "results--all")}
         <p class="note">#{RESULT_NOTE}</p>
-        #{provisional("PENDIENTE: confirmar que la Dra. tiene la autorización de cada paciente para mostrar sus fotos en la web, y pedir fotos en mejor calidad")}
+        <ul class="rows rows--compact reveal">#{related_rows(rel, ["armonizacion-facial/relleno-de-labios/", "armonizacion-facial/rinomodelacion/", "armonizacion-facial/proyeccion-de-menton/"])}</ul>
       </div>
     </section>
-    #{cta_band}
+    #{cta_band("¿Quieres un resultado así?", "Agenda tu valoración: la Dra. Laura revisa tu rostro y te dice qué se puede lograr en tu caso.")}
   HTML
 }
 
 # ---------------------------------------------------------------- la doctora
 PAGES["dra-laura/"] = {
   title: "Dra. Laura Alejandra Pérez | Armonización facial en Bogotá",
-  desc: "Conoce a la Dra. Laura Alejandra Pérez, máster en armonización orofacial (Universidad Europea Miguel de Cervantes) con formación en Brasil y España.",
+  desc: "Conoce a la Dra. Laura Alejandra Pérez, máster en armonización orofacial (Universidad Europea Miguel de Cervantes), y su consultorio en Bogotá.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Dra. Laura Alejandra Pérez", "Máster en armonización orofacial, con formación en Colombia, Brasil y España. Su trabajo tiene un objetivo: resaltar tu belleza natural.", [[nil, "La Dra. Laura"]], ["dra-laura-consultorio.jpg", "La Dra. Laura Alejandra Pérez en su consultorio en Bogotá"])}
+    #{page_head(rel, "Dra. Laura Alejandra Pérez", "Máster en armonización orofacial, con formación en Colombia, Brasil y España. Su trabajo tiene un objetivo: resaltar tu belleza natural.", [[nil, "La Dra. Laura"]], ["dra-laura-valoracion.jpg", "La Dra. Laura Alejandra Pérez durante la valoración de una paciente en su consultorio de Bogotá"])}
     <section class="section">
       <div class="wrap split split--top">
         <div class="split__text reveal">
@@ -770,11 +908,23 @@ PAGES["dra-laura/"] = {
       </div>
     </section>
     <section class="section section--blush">
-      <div class="wrap narrow reveal">
-        <h2>Cómo trabaja</h2>
-        <p class="big">Antes de aplicar cualquier producto, la Dra. Laura escucha lo que buscas y mira tu rostro completo. Te explica qué se puede lograr, qué no conviene y cuál es el orden adecuado, para que el resultado se vea armónico y vaya contigo.</p>
-        <p>En su consultorio también trabajan esteticistas que realizan faciales y depilación láser, para que puedas cuidar tu piel y tu rostro en un mismo lugar.</p>
-        #{provisional("PENDIENTE: nombres y formación de las esteticistas del equipo, y fotos del consultorio (historia destacada ESPACIO)")}
+      <div class="wrap split">
+        <div class="split__text reveal">
+          <h2>Cómo trabaja</h2>
+          <p class="big">Antes de aplicar cualquier producto, la Dra. Laura escucha lo que buscas y mira tu rostro completo. Te explica qué se puede lograr, qué no conviene y cuál es el orden adecuado, para que el resultado se vea armónico y vaya contigo.</p>
+          <p>En su consultorio también trabajan esteticistas que realizan faciales y depilación láser, para que puedas cuidar tu piel y tu rostro en un mismo lugar.</p>
+          #{provisional("PENDIENTE: nombres y formación de las esteticistas del equipo")}
+        </div>
+        <figure class="split__media reveal">
+          #{photo(rel, "dra-laura-valoracion-2.jpg", "La Dra. Laura escuchando a una paciente en la valoración")}
+          <figcaption>La valoración: tiempo para escucharte</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="sechead reveal"><h2>El consultorio</h2><p>Un espacio luminoso y tranquilo en #{CITY}, pensado para que te sientas cómoda desde que llegas.</p></div>
+        #{gallery_html(rel)}
       </div>
     </section>
     #{cta_band("Agenda tu valoración con la Dra. Laura")}
@@ -783,10 +933,11 @@ PAGES["dra-laura/"] = {
 
 # ---------------------------------------------------------------- contacto
 PAGES["contacto/"] = {
-  title: "Contacto y citas | Dra. Laura Alejandra Pérez, Bogotá",
-  desc: "Agenda tu cita de armonización facial, faciales o depilación láser con la Dra. Laura Alejandra Pérez en Bogotá. Escríbenos por WhatsApp.",
+  title: "Agenda tu cita | Dra. Laura Alejandra Pérez, Bogotá",
+  desc: "Agenda tu valoración de armonización facial, faciales o depilación láser con la Dra. Laura Alejandra Pérez en Bogotá, por WhatsApp.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Agenda tu cita", "La forma más rápida de agendar es por WhatsApp: cuéntanos qué tratamiento te interesa y coordinamos tu valoración.", [[nil, "Contacto"]])}
+    #{page_head(rel, "Agenda tu cita", "Elige el tratamiento y el momento que te queda mejor, y envíanos el mensaje por WhatsApp. Te confirmamos el día y la hora.", [[nil, "Contacto"]], ["consultorio-recepcion.jpg", "Recepción del consultorio de la Dra. Laura Alejandra Pérez en Bogotá"])}
+    #{agenda_html(rel)}
     <section class="section section--tight">
       <div class="wrap contact">
         <dl class="contact__list">
@@ -796,12 +947,10 @@ PAGES["contacto/"] = {
           <div><dt>Horario</dt><dd>#{dato(:horario, "horario")}</dd></div>
           <div><dt>Teléfono</dt><dd>#{dato(:telefono, "teléfono")}</dd></div>
         </dl>
-        <div class="contact__box">
-          <h2>Escríbenos</h2>
-          <p>Te respondemos por WhatsApp para resolver tus dudas y coordinar la fecha de tu valoración.</p>
-          #{wa_btn("Agendar por WhatsApp", "btn btn--primary btn--block")}
-          <p class="small">PENDIENTE: mapa del consultorio cuando se confirme la dirección.</p>
-        </div>
+        <figure class="contact__photo">
+          #{photo(rel, "consultorio-ingreso.jpg", "Sala de espera del consultorio de la Dra. Laura en Bogotá")}
+          <figcaption class="small">PENDIENTE: mapa del consultorio cuando se confirme la dirección.</figcaption>
+        </figure>
       </div>
     </section>
   HTML
@@ -809,7 +958,7 @@ PAGES["contacto/"] = {
 
 # ---------------------------------------------------------------- política de datos (plantilla 1)
 PAGES["politica-de-datos/"] = {
-  title: "Política de tratamiento de datos | Dra. Laura Alejandra Pérez",
+  title: "Política de tratamiento de datos | Dra. Laura Pérez",
   desc: "Política de tratamiento de datos personales del sitio web de la Dra. Laura Alejandra Pérez, según la Ley 1581 de 2012.",
   body: lambda { |rel| <<~HTML },
     <section class="phead"><div class="wrap phead__inner"><div class="phead__copy">#{crumbs_html(rel, [[nil, "Política de tratamiento de datos"]])}<h1>Política de tratamiento de datos personales</h1></div></div></section>
@@ -818,7 +967,7 @@ PAGES["politica-de-datos/"] = {
         <h2>1. Responsable</h2>
         <p>#{dato(:razon, "nombre legal o razón social")}, identificado con NIT o C.C. #{dato(:nit, "número")}, con domicilio en #{dato(:direccion, "dirección")}, Bogotá, Colombia. Correo: #{dato(:correo, "correo")}. Teléfono: #{dato(:telefono, "teléfono")}.</p>
         <h2>2. Qué datos recogemos</h2>
-        <p>Este sitio web no tiene formularios: si nos escribes por WhatsApp o Instagram, recibimos los datos que tú nos compartes por ese medio (por ejemplo, tu nombre, tu número y el tratamiento que te interesa). Si aceptas las cookies de analítica, también recogemos datos de navegación anónimos o seudónimos (páginas visitadas, tipo de dispositivo, ciudad aproximada) mediante Google Analytics.</p>
+        <p>Este sitio web no guarda datos en ningún servidor. La agenda de la web solo arma un mensaje con el tratamiento que te interesa, el momento que prefieres y, si quieres, tu nombre; ese mensaje lo envías tú desde tu WhatsApp. Cuando nos escribes por WhatsApp o Instagram recibimos los datos que nos compartes por ese medio (por ejemplo, tu nombre, tu número y el tratamiento que te interesa). Si aceptas las cookies de analítica, también recogemos datos de navegación anónimos o seudónimos (páginas visitadas, tipo de dispositivo, ciudad aproximada) mediante Google Analytics.</p>
         <p>Si decides contarnos algo sobre tu salud para preparar tu valoración, ese es un dato sensible. Contarlo es opcional y solo lo usamos para ese fin.</p>
         <h2>3. Para qué los usamos</h2>
         <ul>
