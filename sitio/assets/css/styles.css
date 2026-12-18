@@ -425,3 +425,7 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 /* legibilidad (2026-12-18): la Bodoni Moda trae tamaño óptico; en títulos grandes el navegador usaba su versión de "display" con trazos finos casi invisibles. Se fija la versión de texto (opsz 11), más legible y con el mismo estilo. */
 html { font-optical-sizing: none; }
 h1, h2, .rows__name, .concerns__q, .compare tbody th, .foot__name, .brand__name { font-variation-settings: "opsz" 11; }
+/* menú en una sola línea en pantallas medianas (el botón "Agendar cita" ahora es más largo) */
+@media (min-width: 961px) { .nav > a, .nav__top, .top__cta, .brand__name { white-space: nowrap; } }
+@media (min-width: 961px) and (max-width: 1240px) { .nav { gap: 14px; font-size: .88rem; } .brand__txt .brand__name { font-size: .95rem; } }
+@media (min-width: 961px) and (max-width: 1080px) { .top__cta { display: none; } }
