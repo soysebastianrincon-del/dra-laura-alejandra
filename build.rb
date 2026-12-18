@@ -394,7 +394,7 @@ def layout(path, title, desc, body_lambda, opts = {})
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="#{rel}assets/img/icono-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" href="#{rel}assets/img/icono-180.png">
-    <link rel="preload" href="#{rel}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="#{rel}assets/fonts/bodoni-moda-texto.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="#{rel}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="#{rel}assets/css/styles.css?v=#{VERSION}">
     #{jsonld(path)}

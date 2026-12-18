@@ -1,5 +1,5 @@
 /* Dra. Laura Alejandra Pérez — ver contrato-diseno.md */
-@font-face { font-family: "Bodoni Moda"; src: url(../fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(../fonts/bodoni-moda-texto.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
