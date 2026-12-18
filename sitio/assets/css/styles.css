@@ -1,5 +1,5 @@
 /* Dra. Laura Alejandra Pérez — ver contrato-diseno.md */
-@font-face { font-family: "Bodoni Moda"; src: url(../fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(../fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
@@ -422,3 +422,6 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
   .wa-bar__wa .ic { width: 24px; height: 24px; }
   .wa-bar a:active { background: var(--cocoa-2); }
 }
+/* legibilidad (2026-12-18): la Bodoni Moda trae tamaño óptico; en títulos grandes el navegador usaba su versión de "display" con trazos finos casi invisibles. Se fija la versión de texto (opsz 11), más legible y con el mismo estilo. */
+html { font-optical-sizing: none; }
+h1, h2, .rows__name, .concerns__q, .compare tbody th, .foot__name, .brand__name { font-variation-settings: "opsz" 11; }

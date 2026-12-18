@@ -17,7 +17,7 @@ Sin sello de IA: ver skill web-sin-sello-ia. En concreto: sin etiquetas en mayú
 | --muted | #6A5F52 | texto secundario |
 
 ## Tipografía (guardadas en assets/fonts, sin cargar de Google)
-- Títulos: **Bodoni Moda** 400/500. Por qué: el monograma "LP" del logo es una didona de alto contraste; Bodoni Moda es esa misma familia. No es la serif "de siempre" (no está en la lista prohibida) y se eligió por el logo.
+- Títulos: **Bodoni Moda** 400/500, siempre con tamaño óptico 11 (`font-optical-sizing: none` + `"opsz" 11`): con el tamaño óptico automático los trazos finos desaparecen en títulos grandes. Por qué: el monograma "LP" del logo es una didona de alto contraste; Bodoni Moda es esa misma familia. No es la serif "de siempre" (no está en la lista prohibida) y se eligió por el logo.
 - Texto e interfaz: **Hanken Grotesk** 400/500/600, 1.0625rem, interlineado 1.6, máx. 62ch.
 - Tamaños: h1 clamp(2.3rem, 5.2vw, 4.2rem); h2 clamp(1.8rem, 3.4vw, 2.8rem); h3 1.2rem Hanken 600.
 - La línea "Armonización facial" del logo se usa solo en el logo (mayúsculas espaciadas), nunca como etiqueta sobre títulos.
