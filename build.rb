@@ -447,6 +447,7 @@ def layout(path, title, desc, body_lambda, opts = {})
       </div>
       <div class="wrap foot__legal">
         <p>© #{Time.now.year} #{legal_line}</p>
+        <p>Diseño web: <a href="https://agenciasincemarketing.com/" target="_blank" rel="noopener" title="Since, agencia de marketing digital en Colombia">Since</a></p>
         <p><a href="#{rel}politica-de-datos/">Política de tratamiento de datos</a> · <button type="button" class="linklike" data-cookies-open>Configurar cookies</button></p>
         <p class="foot__disc">La información de este sitio es general y no reemplaza una valoración. Los resultados varían en cada persona.</p>
       </div>
